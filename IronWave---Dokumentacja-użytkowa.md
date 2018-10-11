@@ -1,0 +1,372 @@
+Welcome to the dokumentacja wiki!
+<!-- na maku zrzuty ekranu krop ustawniony na wartosc 1440x750 !-->
+# Dokumentacja IronWave NextGen ACS
+
+<!-- TOC depthFrom:1 depthTo:6 withLinks:1 updateOnSave:1 orderedList:0 -->
+
+- [Dokumentacja IronWave NextGen ACS](#dokumentacja-ironwave-nextgen-acs)
+	- [Zarządzanie kartami kontroli dostępu](#zarzdzanie-kartami-kontroli-dostpu)
+		- [Operacje na listach kart](#operacje-na-listach-kart)
+			- [Lista kart aktywnych](#lista-kart-aktywnych)
+			- [Lista kart nowych](#lista-kart-nowych)
+			- [Lista kart zablokowanych](#lista-kart-zablokowanych)
+			- [Lista kart tymczasowo zablokowanych](#lista-kart-tymczasowo-zablokowanych)
+		- [Dodawanie nowej karty](#dodawanie-nowej-karty)
+			- [Dodanie karty z wykorzystaniem rejestru zdarzen](#dodanie-karty-z-wykorzystaniem-rejestru-zdarzen)
+				- [Formularz dodania nowej karty](#formularz-dodania-nowej-karty)
+			- [Dodanie karty z wykorzystaniem dowolnego czytnika kontroli dostępu](#dodanie-karty-z-wykorzystaniem-dowolnego-czytnika-kontroli-dostpu)
+			- [Dodanie karty z wykorzystaniem czytnika personalizacyjnego](#dodanie-karty-z-wykorzystaniem-czytnika-personalizacyjnego)
+			- [Dodanie zakresu kart](#dodanie-zakresu-kart)
+		- [Edycja karty](#edycja-karty)
+		- [Usuwanie karty](#usuwanie-karty)
+		- [Przypisanie karty kontroli dostepu Pracownikowi](#przypisanie-karty-kontroli-dostepu-pracownikowi)
+		- [Blokada Karty](#blokada-karty)
+		- [Tymczasowa blokada karty](#tymczasowa-blokada-karty)
+		- [Aktywacja karty (deaktywowanie tymczasowej blokady)](#aktywacja-karty-deaktywowanie-tymczasowej-blokady)
+	- [Aliasy kart](#aliasy-kart)
+	- [Karty jednorazowe](#karty-jednorazowe)
+	- [Moduly systemowe](#moduly-systemowe)
+		- [Modul Awizacji](#modul-awizacji)
+		- [Modul Wspomagania Procedury Ewakuacyjnej](#modul-wspomagania-procedury-ewakuacyjnej)
+
+<!-- /TOC -->
+
+## Zarządzanie kartami kontroli dostępu
+Karty kontroli dostępu są nośnikami informacji, pozwalającymi na identyfikację osoby, która próbuje uzyskać dostęp do określonej strefy kontroli dostępu. Każda z kart może znajdować się w jednym ze stanów określonych statusem:
+- [Nowa](#lista-kart-aktywnych) (nie przypisana do żadnego Pracownika)
+- [Aktywna](#lista-kart-aktywnych)
+- [Zablokowana](#lista-kart-zablokowanych)
+- [Wyłączona](#lista-kart-tymczasowo-zablokowanych) (tymczasowa blokada)
+- Obca - karta nie wprowadzona do systemu a użyta na jednym z czytników kontroli dostępu.
+
+
+Jako, że uprawnienia w systemie są związane ściśle z Osobą, Opeator ma możliwość [wydania](#przypisanie-karty-kontroli-dostepu-pracownikowi) kilku kart jednemu Pracownikowi. Parametry indywidualne każdej wydawanej karty opisane zostały poniżej:
+
+
+Parametr | Opis | Wymagany?
+-------- | ----- | :-----------:
+Kod karty  | Fizyczny numer karty CSN lub szyfrowany sektor z numerem karty (wartość odczytana z rejestru zdarzeń, dowolnego czytnika bądź czytnika personalizacyjnego) |  **tak**
+Przechwyć nieznany kod karty z dowolnego czytnika i umieść w polu formularza  |  Opcja pozwalająca na wprowadzenie kodu karty z wykorzystaniem dowolnego czytnika kontroli dostępu w [sposób automatyczny](#dodanie-karty-z-wykorzystaniem-dowolnego-czytnika) |  nie
+Alias  |  Wartość opisująca kartę i jej kod w sposób, umożliwiający jej łatwą identyfikację zarówno przez właściciela jak i operatora. Wartość automatycznie nadawana wedle ustalonego przez [Operatora wzorca](#aliasy-kart). |  **tak**
+Kod PIN (statyczny)  |  Kod pin przywiązany do karty |  nie
+Kod grupy  |  Kod grupy A,B,C - pozwalający na ustawienie systemu w taki sposób aby np. automatycznie otwierać przejście na dłuższy okres czasu dla osób ograniczonych ruchowo |  **tak**
+  Tryb uwzględniania karty w module Awizacji  | Parametr, określający czy kartę będzie można używać w module [Awizacji Gości](#modul-awizacji)  |  **tak**
+Data ważności karty  | Termin (data ważności karty)  |  nie
+Godzina ważności karty  | Termin (godzina ważności karty)  |  nie
+Aktwytny tryb zliczania użyć karty  |  Paraetr konfiguracyjny pozwalający na sumowanie użyć karty |  nie
+Dopuszczalna maksymalna liczba użyć danej karty  |  W przypadku włączenia aktywnego trybu zliczania, system nie pozwoli na autoryzację po przekroczeniu wartości tego parametru |  nie
+Aktwytny tryb automatycznej zmiany statycznego kodu pin karty  | Dla kart ze zdefiniowanym statycznym kodem PIN, operator ma możliwość wyboru parametru automatycznej zmiany PIN w okresie: 24 godzin, co 7 dni oraz 30 dni  |  nie
+Tryb powiadamiania pracownika o nowym kodzie pin  |  Sposoby notyfikacji Pracownika o zmianie kodu PIN: sms, e-mail oraz sms + e-mail |  nie
+Godzina powiadamiania pracownika o nowym kodzie pin  |  Godzina wysłania powiadomienia o zmianie kodu PIN |  nie
+
+
+Operacje na kartach wykonywane przez Operatora systemu:
+- [Dodanie](#dodawanie-nowej-karty) nowej Karty
+- [Edycja](#edycja-karty) Karty
+- [Usunięcie](#usuwanie-karty) Karty
+- [Blokada](#blokada-karty) Karty
+- [Wyłączenie](#tymczasowa-blokada-karty) Karty (tymczasowa blokada)
+- [Aktywacja](#aktywacja-karty-deaktywowanie-tymczasowej-blokady) tymczasowo zablokowanej Karty
+- [Przypisanie (wydanie)](#przypisanie-karty-kontroli-dostepu-pracownikowi) karty Pracownikowi
+
+
+
+### Operacje na listach kart
+
+#### Lista kart aktywnych
+Karty **aktywne** to, karty które są aktualnie przypisane do Pracowników w ramach organizacji. Wsród kart aktywnych (przypisanych) mogą znaleźć się dodatkowo takie, które mają jeden z wymienionych statusów:
+- karta **zablokowana** - karta wyłączona permamentnie, np. zagubiona lub skradziona.
+- karta **wyłączona** (tymczasowo zablokowana)
+
+>Uwaga!
+>
+> Karty zablokowanej nie da się ponownie użyć w systemie (dokonać na niej operacji ponownej aktywacji)
+
+Aby wyświetlić listę kart aktywnych z górnego menu systemu wybieramy:
+
+```Kontrola dostępu / Karty dostępu / Lista kart kontroli dostępu - aktywne```
+
+![](https://ironwave.eu/imgs/001_card_list_active_02.png "Lista Kart Aktywnych")
+
+Alternatywnie operator może wybrać zestawienie wszystkich kart, które są wprowadzone do systemu, a następnie wynik przefiltrować tak aby uzyskać tylko karty o statusie Aktywny.
+
+```Kontrola dostępu / Karty dostępu / Lista kart kontroli dostępu```
+
+![](https://ironwave.eu/imgs/001_card_list_active_01.png "Lista kart aktywnych")
+
+po wybraniu jednej z powyższych opcji system wyświetli zestawienie tabelaryczne dla kart o statusie Nowa, wraz z dodatkowymi informacjami.
+
+------------------------------------------------------------------------
+
+#### Lista kart nowych
+Karty **nowe** to, karty które zostały wprowadzone do systemu ale nie zostały przypisane żadnemu z Pracowników, lub karty które zostały od Pracowników odpięte i trafiły do puli kart wolnych. Karty w tym statusie mogą zostać:
+- przypisane dowolnemu Pracownikowi
+- usunięte
+- zablokowane
+- wyłączone (tymczasowo zablokowane)
+
+Aby wyświetlić listę kart nowych z górnego menu systemu wybieramy:
+
+```Kontrola dostępu / Karty dostępu / Lista kart kontroli dostępu - nowe```
+
+Alternatywnie operator może wybrać zestawienie wszystkich kart, które są wprowadzone do systemu, a następnie wynik przefiltrować tak aby uzyskać tylko karty o statusie **Nowa**.
+
+![](https://ironwave.eu/imgs/002_card_list_new.png "Lista kart aktywnych")
+
+------------------------------------------------------------------------
+
+#### Lista kart zablokowanych
+Karty **zablokowane** to, karty które zostały ręcznie zablokowane przez Operatora systemu np. w wyniku kradzieży, zagubienia lub przypuszczenia, że karta kontroli dostępu została skompromitowana (np. sklonowana).
+
+> Karty, które zostały zablokowane nie mogą zostać ponownie użyte w systemie, ze względów bezpieczeństwa i powodów blokady, o których wspominaliśmy wcześniej
+
+Aby wyświetlić listę kart zablokowanych z górnego menu systemu wybieramy:
+
+```Kontrola dostępu / Karty dostępu / Lista kart kontroli dostępu - zablokowane```
+
+Alternatywnie operator może wybrać zestawienie wszystkich kart, które są wprowadzone do systemu, a następnie wynik przefiltrować tak aby uzyskać tylko karty o statusie **Zablokowana**.
+
+![](https://ironwave.eu/imgs/003_card_list_blocked.png "Lista kart aktywnych")
+
+
+------------------------------------------------------------------------
+
+#### Lista kart tymczasowo zablokowanych
+
+Karty **wyłączone** (tymczasowo zablokowane) to, karty które zostały
+- ręcznie wyłączone przez Operatora systemu,
+- automatycznie wyłączone przez czytniki deaktywacyjne
+- wyłączone przez system w przypadku przekroczenia terminu ważności czasowej karty
+-  wyłączone przez system w przypadku przekroczenia limitu ilości wykorzystania (maksymalnej ilości autoryzacji kartą.)
+
+Aby wyświetlić listę kart zablokowanych z górnego menu systemu wybieramy:
+
+```Kontrola dostępu / Karty dostępu / Lista kart kontroli dostępu - wyłączone```
+
+Alternatywnie operator może wybrać zestawienie wszystkich kart, które są wprowadzone do systemu, a następnie wynik przefiltrować tak aby uzyskać tylko karty o statusie **Wyłączona**.
+
+![](https://ironwave.eu/imgs/004_card_list_temporary_blocked.png "Lista kart aktywnych")
+
+> W odróżnieniu do kart zablokowanych, których nie da się ponownie użyć w systmie, karty wyłączone mogą zostać ponownie aktywowane przez operatora systemu, bądź na czytnikach z włączoną funkcją aktywacji.
+
+Zobacz także:
+- [Wyłączanie kart kontroli dostępu przez Operatora](#tymczasowa-blokada-karty)
+- [Ponowna aktywacja tymczasowo zablokowanej karty](#aktywacja-karty-deaktywowanie-tymczasowej-blokady)
+
+------------------------------------------------------------------------
+
+### Dodawanie nowej karty
+Operator systemu IronWave ma możliwość dodania nowej karty kontroli dostępu na wiele sposobów, w sekcji tej omówimy poszczególne funkcjonalności i scenariusze, związane z wprowadzaniem kart do systemu. Dodanie nowej karty, powoduje dołączenie jej do puli kart [Nowych](#lista-kart-nowych), które to można wydać ([przypisać](#przypisanie-karty-kontroli-dostepu-pracownikowi)) wybranemu Pracownikowi.
+
+Próba autoryzacji kartą, która nie jest dodana do systemu, spowoduje wystąpienie zdarzenia: **ODCZYT_BLAD - karta nieznana**.
+
+![](https://ironwave.eu/imgs/001-card-unknown-01.png "Odczyt Karta Nieznana")
+
+
+Analogicznie próba autoryzacji kartą o statusie Nowa, wygenruje zdarzenie typu **ODCZYT_NIEPRZYPISANA**.
+
+![](https://ironwave.eu/imgs/001-card-unasigned-01.png "Odczyt Karta Nie Nieprzypisana")
+
+------------------------------------------------------------------------
+
+#### Dodanie karty z wykorzystaniem rejestru zdarzen
+Dodanie karty z wykorzystaniem rejestru zdarzeń, nie wymagają użycia czytników personalizacyjnych i opierają się na wyszkukanie w rejestrze zdarzeń kodu karty, przyłożonej do dowolnego czytnika zdefiniowanego w systemie.
+
+Próba autoryzacji kartą, która nie jest dodana do systemu, spowoduje wystąpienie zdarzenia: **ODCZYT_BLAD - karta nieznana**.
+
+![](https://ironwave.eu/imgs/001-card-unknown-01.png "Odczyt Karta Nieznana")
+
+Wyszukiwanie kart obcych w rejestrze zdarzeń należy rozpocząc od wyboru z menu górnego sekwencji:
+
+```Kontrola dostępu / Zdarzenia / Rejestr Zdarzeń```, alternatywnie operator może wybrać z szybkiego menu ikonę rejestru
+
+![](https://ironwave.eu/imgs/001_reg_menu_001.png "Rejestr zdarzeń")
+
+Kolejnym krokiem jest wyszukanie zdarzeń dla próby autoryzacji kartą obcą, w tym celu rozwijamy menu filtrowania danych tabelarycznych:
+
+![](https://ironwave.eu/imgs/000_table_filter.png "Rejestr zdarzeń - filtrowanie")
+
+i z pola rozwijanego wybieramy typ zdarzenia: [````ODCZYT_BLAD] Odczyt numeru karty z czytnika (karta nieznana)```` i naciskamy przycisk ```Szukaj```.
+
+![](https://ironwave.eu/imgs/000_table_filter2.png "Rejestr zdarzeń - wybór zdarzenia dla karty obcej")
+
+Oczywiście aby zawężyć zakres wyszukiwania, można w zakresie wyszukiwania wskazać czytnik bądź zakres czasowy dla zdarzenia autoryzacji kartą obcą. Po znalezieniu zdarzenia z numerem karty, którego szukamy, kopiujemy wartośc pola **Kod karty**, i z górnego menu wybieramy: ```Kontrola dostępu / Karty dostępu / Nowa karta kontroli dostępu```, alternatywnie operator może wybrać z szybkiego menu ikonę dodawania nowej karty:
+
+![](https://ironwave.eu/imgs/000-addcard-menus.png "Menu dodaj nową kartę")
+
+następnie należy [wypełnić formularz](#formularz-dodania-nowej-karty) z danymi   karty kontroli dostępu.
+
+--------------------------------------------------------------------------------
+
+##### Formularz dodania nowej karty
+
+Opis parametrów dodawanej karty:
+
+Sekcja |Parametr | Opis | Wymagany?
+:--------: | ----- | ----------- | :----:
+Dane karty  | Wybór Pracownika  | Pracownik do, którego przypisana ma być wprowadzana karta. Jeżeli wskażemy Pracownika, nowo dodawana karta zostanie mu automatycznue przypisana. Jeżeli Operator nie wskaże Pracownika, karta ze statusem Nowa trafi do puli kart wolnych | nie  
+Dane karty  | Rodzaj wprowadzanej karty dostępu  | Dla kart kontroli dostępu wybieramy z rozwijanej listy wartość: ````Karta````  |  **tak**
+Dane karty | Kod karty  | Fizyczny numer karty CSN lub szyfrowany sektor z numerem karty (wartość odczytana z rejestru zdarzeń, dowolnego czytnika bądź czytnika personalizacyjnego) |  **tak**
+Dane karty  | Przechwyć nieznany kod karty z dowolnego czytnika i umieść w polu formularza  |  Opcja pozwalająca na wprowadzenie kodu karty z wykorzystaniem dowolnego czytnika kontroli dostępu w [sposób automatyczny](#dodanie-karty-z-wykorzystaniem-dowolnego-czytnika) |  nie
+Dane karty  | Alias  |  Wartość opisująca kartę i jej kod w sposób, umożliwiający jej łatwą identyfikację zarówno przez właściciela jak i operatora. Wartość automatycznie nadawana wedle ustalonego przez [Operatora wzorca](#aliasy-kart). |  **tak**
+Dane karty  | Kod PIN (statyczny)  |  Kod pin przywiązany do karty |  nie
+Dane karty  | Kod grupy  |  Kod grupy A,B,C - pozwalający na ustawienie systemu w taki sposób aby np. automatycznie otwierać przejście na dłuższy okres czasu dla osób ograniczonych ruchowo |  **tak**
+Dane karty  | Tryb uwzględniania karty w module Awizacji  | Parametr, określający czy kartę będzie można używać w module [Awizacji Gości](#modul-awizacji)  |  **tak**
+Data ważności karty | Data ważności karty  | Termin (data ważności karty)  |  nie
+Data ważności karty | Godzina ważności karty  | Termin (godzina ważności karty)  |  nie
+Parametry określające dopuszczalny limiit użyć danej karty | Aktwytny tryb zliczania użyć karty  |  Paraetr konfiguracyjny pozwalający na sumowanie użyć karty |  nie
+Parametry określające dopuszczalny limiit użyć danej karty | Dopuszczalna maksymalna liczba użyć danej karty  |  W przypadku włączenia aktywnego trybu zliczania, system nie pozwoli na autoryzację po przekroczeniu wartości tego parametru |  nie
+Parametry określające mechanizm automatycznej zmiany statycznego kodu pin karty | Aktwytny tryb automatycznej zmiany statycznego kodu pin karty  | Dla kart ze zdefiniowanym statycznym kodem PIN, operator ma możliwość wyboru parametru automatycznej zmiany PIN w okresie: 24 godzin, co 7 dni oraz 30 dni  |  nie
+Parametry określające mechanizm automatycznej zmiany statycznego kodu pin karty | Tryb powiadamiania pracownika o nowym kodzie pin  |  Sposoby notyfikacji Pracownika o zmianie kodu PIN: sms, e-mail oraz sms + e-mail |  nie
+Parametry określające mechanizm automatycznej zmiany statycznego kodu pin karty | Godzina powiadamiania pracownika o nowym kodzie pin  |  Godzina wysłania powiadomienia o zmianie kodu PIN |  nie
+
+Po wypełnieniu pól wymaganych, należy wybrać przycisk ```Zapisz zmiany```. Zapisane dane możemy zweryfikować w liście kart o statusie
+- [Nowa](#lista-kart-nowych) - jeżeli nie wskazywaliśmy do kogo będzie należeć karta
+- [Aktywna](#lista-kart-aktywnych) - jeżeli na etapie definicji karty wskazaliśmy Pracownika.
+
+> Uwaga!
+>
+> Pole ```Kod karty``` jest **unikalne**, próba dodania numeru karty która jest już w systemie zakończy się błędem
+> ```Alias``` jest polem, które jest [automatycznie wypełniane](#aliasy-kart) przez system wedle zdefiniowanego wzorca, niemniej jednak Operator, może wypełnić je we własnym zakresie. Próba wprowadzenia aliasu, który jest już przypisany do innej karty również zakończy się błędem.
+
+![](https://ironwave.eu/imgs/000-addcard-error01.png "Bład, karta/alias istnieje")
+
+
+--------------------------------------------------------------------------------
+
+#### Dodanie karty z wykorzystaniem dowolnego czytnika kontroli dostępu)
+Wybranie opcji: ```Przechwyć nieznany kod karty z dowolnego czytnika i umieść w polu formularza```, wypełnione w [formularzu dodawania nowej karty](#formularz-dodania-nowej-karty), ustawia system w tryb **aktywnego nasłuchu**. Przyłożenie karty do dowolnego czytnika zdefiniowanego w systemie spowoduje przepisanie kodu karty do pola ```Kod karty```. Reszta parametrów nowo dodawanej karty opisana jest [tutaj](#formularz-dodania-nowej-karty).
+
+--------------------------------------------------------------------------------
+
+#### Dodanie karty z wykorzystaniem czytnika personalizacyjnego
+W przypadku posiadania czytnika personalizacyjnego, operator wybiera opcję dodania nowej karty, a następnie odczytuje numer z czytnika personalizacyjnego, po ustawieniu kursora w polu ```Kod karty``` - reszta parametrów  dodawanej karty opisana jest [tutaj](#formularz-dodania-nowej-karty).
+
+
+#### Dodanie zakresu kart
+
+------------------------------------------------------------------------
+
+### Edycja karty
+Edycję karty rozpoczynamy od jej znalezienia na liście kart: ```Kontrola dostępu / Karty dostępu / Lista kart kontroli dostępu```, na liście szukamy pozycji do edycji a następnie wybieramy prawy klawisz myszy i opcję: ```Edytuj kartę kontroli dostępu```, bądź ikonkę edycji.
+
+![](https://ironwave.eu/imgs/001-card-edit-menu.png "Menu Edycja Karty")
+
+Po edycji danych zgodnie z [formularzem danych karty](#formularz-dodania-nowej-karty), wybieramy przycisk ```Zapisz zmiany```.
+
+------------------------------------------------------------------------
+
+### Usuwanie karty
+
+------------------------------------------------------------------------
+
+### Przypisanie karty kontroli dostepu Pracownikowi
+
+------------------------------------------------------------------------
+
+### Blokada Karty
+Operator systemu ma możliwość permamentnej blokady karty w przypadku np. zagubienia lub kradzieży.
+
+W celu zablokowania karty, należy w górnym menu wybrać opcję:
+
+```Kontrola dostępu / Karty dostępu / Lista kart kontroli dostępu```
+
+a następnie w oparciu o kryteria wyszukiwania, wyfiltrować kartę, która ma zostać Zablokowana. W celu zablokowania wyszukanej karty, wybieramy na niej prawy klawisz myszy i opcję: ```Wyłącz (tymczasowa blokada) kartę kontroli dostępu```
+
+> Uwaga!
+Raz zablokowanej karty nie da się przywrócić do ponownego użytku!
+
+Zobacz także: [Lista kart zablokowanych](#lista-kart-zablokowanych)
+
+
+
+------------------------------------------------------------------------
+
+### Tymczasowa blokada karty
+Operator systemu ma możliwość tymczasowej blokady (wyłączenia karty). Sytuacja taka może mieć miejsce np. w przypadku kiedy Pracownik zapomniał swojej karty i należy wydać mu kolejną (lub zastępczą).
+
+> Karty mogą zostać wyłączone automatycznie systemowo przez:
+> - czytniki z funkcją deaktywacji kart
+- system w przypadku przekroczenia terminu ważności czasowej karty
+- system w przypadku przekroczenia limitu ilości wykorzystania (maksymalnej ilości autoryzacji kartą.)
+
+W celu wyłączenia karty, należy w górnym menu wybrać opcję:
+
+```Kontrola dostępu / Karty dostępu / Lista kart kontroli dostępu```
+
+a następnie w oparciu o kryteria wyszukiwania, wyfiltrować kartę, która ma zostać tymczasowo zablokowana (wyłączona). W celu zablokowania wyszukanej karty, wybieramy na niej prawy klawisz myszy i opcję: ```Wyłącz (tymczasowa blokada) kartę kontroli dostępu```
+
+![](https://ironwave.eu/imgs/001-card-temdisable.png "Wyłącz kartę - tymczasowa blokada")
+
+Po wykonaniu tej operacji karta zmieni swój status na Wyłączona i nie będzie mogła być użyta w procesie autoryzacji Pracownika.
+
+> Uwaga! Karta może zostać automatycznie odblokowana w przypadku autoryzacji Pracownika na czytniku z funkcją aktywacji, bądź w przypadku przedłużenia jej terminu ważności przez operatora
+
+Zobacz także: [Lista kart zablokowanych tymczasowo](#lista-kart-tymczasowo-zablokowanych)
+
+-------------------------------------------------------------------------------
+
+### Aktywacja karty (deaktywowanie tymczasowej blokady)
+
+Karta tymczasowo zablokowana przez Operatora, może zostać ponownie **aktywowana**. Proces włączenia karty rozpoczynamy wybierając z górnego menu:
+
+```Kontrola dostępu / Karty dostępu / Lista kart kontroli dostępu```
+
+a następnie w oparciu o kryteria wyszukiwania, wyfiltrować kartę, która ma zostać aktywowana.
+
+Alternatywnie, z górnego menu można wybrać opcję wprost prowadzącą do listy tymczasowo zablokowanych kart: ```Kontrola dostępu / Karty dostępu / Lista kart kontroli dostępu - wyłączone```
+
+W celu odblokowania wyszukanej karty, wybieramy na niej prawy klawisz myszy i opcję: ```Włącz (aktywuj) kartę kontroli dostępu```
+
+![](https://ironwave.eu/imgs/002-card-enable.png "Włącz/aktywuj kartę")
+
+
+Po wykonaniu tej operacji karta zmieni swój status na Aktywna i nie będzie mogła być użyta w procesie autoryzacji Pracownika, bądź też przypisana innej osobie.
+
+> Uwaga! Karta może zostać automatycznie odblokowana w przypadku autoryzacji Pracownika na czytniku z funkcją aktywacji, bądź w przypadku przedłużenia jej terminu ważności przez operatora
+
+
+
+-------------------------------------------------------------------------------
+
+## Aliasy kart
+Aliasy kart sa wartością opisująca kartę i jej fizyczny w sposób, umożliwiający jej łatwą identyfikację zarówno przez właściciela jak i operatora systemu. W celu sprawdzenia / zmiany formatu aliasu wybieramy z menu górnego ścieżkę: ```Konfiguracja / Konfiguracja ustawień systemu / Parametry z grupy firma``` i przechodzimy do sekcji:  **Ustawienia dotyczące IO i kart**
+
+![](https://ironwave.eu/imgs/001-alias-enum-forma01.png "Szablom numeracji aliasów")
+
+aby zmienić format dla aliasów kart pracowników z listy rozwijanej dla pola: ```Tryb automatycznej numeracji aliasów``` kart wybieramy wartość **Tryb automatycznej numeracji aliasów kart kontroli dostępu aktywny** a następnie definiujemy wzorzec numeracji w oparciu o metawartości:
+
+Metawartość | Opis
+:---------: | -----
+[:ROK:]  | Bieżący Rok  
+[:MIESIAC:]| Bieżący miesiąc   
+[:DZIEN:]| Bieżący dzień
+[:ENUM:]  |  Globalny numer kroczący (wartość bieżącą możemy sprawdzić lub ustawić w sekcji górnego menu: Konfiguracja / ```Konfiguracja enumeratorów / Enumeratory kart kontroli dostępu```) <br><br> ![](https://ironwave.eu/imgs/001-enums-value01.png "Globalna wartość enumeratora aliasów")
+[:ENUM_ROK:]  |  Numer kolejny w roku - kroczący w skali roku
+[:ENUM_MIESIAC:] | Numer kolejny w miesiącu - kroczący w skali miesiąca  |  
+[:ENUM_DZIEN:]|  Numer koleny w dniu - kroczący w skali dnia
+
+i tak zakładając, że globalna wartość enumeratora w systemie aktualnie wynosi: **1149** a aktualna data to **10 października 2018** -
+alias w formacie dla kolejnej dodawanej karty będzie miał przykładowe wartości:
+
+Dormat aliasu | Wartośc aliasu dla dodawanej karty kontroli dostępu
+----- | ---
+[:ENUM:]  |  ```1150```
+NAZWA_FIMY-[:ENUM:]  |  ````NAZWA_FIRMY-1150````
+[:ROK:]/[:MIESIAC:]/[:DZIEN:]/[:ENUM:]  |  ```2018/10/11/1150```
+FIRMA-[:ENUM_ROK:]/[:ENUM_MIESIAC:] | ```FIRMA-200/2``` (o ile w roku wydanych było już 200 a w październiku 2 karty)
+[:ENUM_ROK:]/[:ENUM:]  | ```2000/1150```  (o ile w roku wydanych było już 200 a globalna wartość enumeratora wynosik 1149)
+
+> Uwaga! Operator w trakcie dodawania nowej karty, bądź jej edycji może manualnie wprowadzić alias karty niezależnie od formatu i enumeratorów np: GOSC-010222, wartość pojedynczej zmiany aliasu na poziomie karty nie ma wpływu na globalną wartość enumeratora czy numery kroczące w funkcji roku/miesiąca/dnia,  a co za tym idzie kolejna dodawana karta bez zmiany ręcznej aliasu, przyjmie wartość i format skonfigurowany w systemie a opisany powyżej.
+
+
+-------------------------------------------------------------------------------
+
+## Karty jednorazowe
+
+-------------------------------------------------------------------------------
+
+## Moduly systemowe
+
+### Modul Awizacji
+### Modul Wspomagania Procedury Ewakuacyjnej
