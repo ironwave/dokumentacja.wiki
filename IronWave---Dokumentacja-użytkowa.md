@@ -283,6 +283,70 @@ W takim przypadku, uprawionny Operator powinien skasować zdarzenia historyczne,
 
 ### Przypisanie karty kontroli dostepu Pracownikowi
 
+Opcję przypisania (wydania) karty, w systemie można przeprowadzić w kilku scenariuszach:
+- Przy [dodawaniu](#dodawanie-nowej-karty) nowej Karty
+- Przy [edycji](#edycja-karty) istniejącej Karty
+- Przy tworzeniu kartoteki pracownika
+- Z menu kontekstowego kartoteki Pracownika
+- Z wykorzystaniem mechanizmu selfservice
+
+W trakcie dodawania nowej karty - z pola ```Wybór Pracownika``` mamy możliwość wskazania Pracownika, do którego przywiązana będzie dodawana karta (poprzez opcję wyszukiwania, bądź też wybór z listy):
+
+![](https://ironwave.eu/imgs/001-card-assign01.png "Przypisanie karty 1")
+
+![](https://ironwave.eu/imgs/001-card-assign02.png "Przypisanie karty 2")
+
+po przypisaniu Pracownika, wybieramy przycisk zapisu zmian formularza. Analogiczne operacje, można wykonać w przypadku operacji edycji karty. Pamiętać należy jedynie, że w przypadku edycji karty i wskazania nowego właściciela dla kart, które już są do kogoś przypisane, w pierwszej kolejności usuwamy imię i nazwisko starego właściciela a następnie wyszukujemy lub wybieramy personalia Pracownika, do którego przypisujemy nową kartę.
+
+> Uwaga! W przypadku zmiany właściela edytowanej karty, system nie traci danych histowycznych autoryzacji poprzedniego właściciela karty.
+
+Kartę kontroli dostępu, można również przydzielić podczas tworzenia kartoteki Pracownika w systmie. Po zapisaniu danych podstawowych, związanych z Pracownikiem, w górnej sekcji formularza pojawią się przyciski: ```Nowa karta kontroli dostępu``` oraz ```Przypisz kartę kontroli dostępu```.
+
+Opcja ```Nowa karta kontroli dostępu``` przeniesie nas do formularza dodania nowej karty zaś ```Przypisz kartę kontroli dostępu```, wyświetli listę kart w statusie Nowa, możliwych do przydzielenia Pracownikowi.
+
+![](https://ironwave.eu/imgs/001-card-assign03.png "Przypisanie karty 3")
+
+Kolejnym sposobem wydania karty Pracownikowi jest wybór menu kontekstowego dla wybranej kartoteki Pracowniczej listy Pracowników: ```ERP / Pracownicy / Lista Pracowników``` i opcji: ```Nowa karta kontroli dostępu``` dla waraintu, w którym chcemy dodać kartę lub przydzielenie karty już zdefiniowanej w systemie poprzez opcję: ```Przypisz kartę kontroli dostępu```
+
+![](https://ironwave.eu/imgs/001-card-assign04.png "Przypisanie karty 4")
+
+W celu zweryfikowania listy kart przypisanych Pracownikowi, wybieramy listę kart a następnie zakładamy warunki filtrowania na dane osobowe Pracownika:
+
+![](https://ironwave.eu/imgs/001-card-assign-list01.png "Przypisanie karty - lista kart")
+
+alternatynwnie przez wywołanie menu kontekstowego na kartotece Pracownika i wybór opcji: ```Karty kontroli dostępu```:
+
+![](https://ironwave.eu/imgs/001-card-assign-list02.png "Przypisanie karty - lista kart")
+
+> Uwaga! System pozwala na przypisanie Pracownikowi wielu kart, w takim wypadku przypisanie karty, spowoduje wyświetlenie informacji z prośbą o potwierdzenie wydania kolejnej karty.
+
+![](https://ironwave.eu/imgs/001-card-assing-another.png "Przypisanie karty - dodatkowa karta")
+
+Ostatni wariant wydania karty, to rozwiązanie opierające się o mechanizm **selfservice**. Podczas tworzenia lub edycji kartoteki Pracownika, operator w sekcji: ```Moduł self-service (samodzielnego przypisywania kart kontroli dostępu)```
+ma możliwość ustawienia parametrów, które pozwolą Pracownikowi na przypisanie dowolnej karty ze statusem Nowa lub Aktywna na dowolnym czytniku z klawiaturą numeryczną do swojej kartoteki.
+Operator w tym wariancie nie musi wykonywać czynności przypisywania karty, czy też wyszukiwania jej celem wydania.
+
+Opis parametrów sekcji selservice przy tworzeniu / edycji kartoteki Pracownika:
+
+Parametr | Opis | Wymagany?
+----- | ----------- | :----:
+Tryb aktywacji modułu self-service  |  Czy dla wybranego Pracownika moduł selservice ma zostać aktywowany | **tak**   
+Zakres czasowy (data od) obowiązywania kodu aktywującego  |  Data początku obowiązywania kodu PIN funkcji selservice  | **tak**   
+Zakres czasowy (data do) obowiązywania kodu aktywującego  |  Data końca obowiązywania kodu PIN funkcji selservice |  **tak**
+Tryb wyłączania aktywującego kodu PIN po przypisaniu karty kontroli dostępu  |  Czy funkcja selservice ma mieć charakter jednorazowy czy wielokrotny | **tak**  
+Kod PIN aktywujący nową kartę  |  Pin generowany przez system celem autoryzacji operacji samo-wydania przez Pracownika | **tak**
+Zakres czasowy (godzina od) obowiązywania kodu aktywującego  | Godzina rozpoczęcia  obowiązywania kodu aktywującego | **tak**  
+Zakres czasowy (godzina do) obowiązywania kodu aktywującego  | Godzina zakończenia  obowiązywania kodu aktywującego | **tak**
+
+![](https://ironwave.eu/imgs/001-card-assign-ss01.png "Przypisanie karty - selfservice")
+
+Po zapisaniu danych i wydaniu dowolnej karty ze statusem Nowa lub Aktywna, Pracownik wpisuje kod pin na czytniku z klawiaturą numeryczną - podanie kodu będzie sygnalizowane sygnałem dźwiękowym czytnika a przyłożenie karty Przez Pracownika, sposowuje jej automatyczne przypisanie (w przypadku kart o statusie Aktywna lub Nowa) oraz stworzenie karty i jej przypisanie do Pracownika dla kart nie wprowadzonych jeszcze do systemu.
+
+> Uwaga! Operacja przypisania karty przez Pracownika, ma swój odrębny kod zdarzenia w rejestrze zdarzeń: ```AUT_REJESTRACJA_KARTY```
+
+![](https://ironwave.eu/imgs/001-card-assing-ss02.png "Przypisanie karty - selfservice")
+
+
 ------------------------------------------------------------------------
 
 ### Blokada Karty
