@@ -583,3 +583,38 @@ po wypełnieniu wszystkich wymaganych pól, należy wybrać przycisk ```Zapisz z
 ### Straznik, system obchodowy
 ### GSM
 ### Analityka i korelacja zdarzen
+
+# Reguły kontrolera (wersja pełna)
+## Typy zdarzeń wraz z opisem i możliwymi akcjami (konfiguracja kontrolera wersja pełna)
+
+Kod zdarzenia | Sekcja logiczna | Opis | Możliwe akcje
+-| - | - | -
+authcard_ok  | Autoryzacja kartą  | Poprawna autoryzacja kartą przez uprawnioną osobę  | feedback,io,io_multi, io_set_state,audio,audio_kiosk, timer_clear, http_request
+authcard_eror  | Autoryzacja kartą  | Niepoprawna autoryzacja kartą (brak uprawnień, brak uprawnień w czasie)  | feedback,io,io_multi, io_set_state,audio,audio_kiosk, timer_clear, http_request, block_reader_timeout, alarm, alarm_pomieszczenie, alarm_strefa
+authcard_unknown  | Autoryzacja kartą  | Karta nieznana (obca)  | feedback,io,io_multi, io_set_state,audio,audio_kiosk, timer_clear, http_request, block_reader_timeout, alarm, alarm_pomieszczenie, alarm_strefa
+authcard_random_ok  |   |   |
+authcard_token_ok  | Autoryzacja dynamicznym kodem PIN  | Prawidłowy dynamiczny kod PIN przy autoryzacji w układzie karta i pin dynamiczny, karta lub pin dynamiczny  | feedback,io,io_multi, io_set_state,audio, timer_clear, http_request  |   |   |
+authcard_token_error  | Autoryzacja dynamicznym kodem PIN  | Nieprawidłowy dynamiczny kod PIN przy autoryzacji w układzie karta i pin dynamiczny, karta lub pin dynamiczny  | feedback,io,io_multi, io_set_state,audio, timer_clear, http_request
+authphone_ok  | Autoryzacja GSM  | Prawidłowa autoryzajca numerem telefonu (wdzwanianie się na numer przywiązany do kontrolera)  | io,io_multi, io_set_state,audio, timer_clear, http_request
+authphone_error  | Autoryzacja GSM  | Nieprawidłowa autoryzajca numerem telefonu (wdzwanianie się na numer przywiązany do kontrolera)  | io,io_multi, io_set_state,audio, timer_clear, http_request
+authsms_ok  | Autoryzacja GSM  | Poprawna autoryzacja z wykorzystaniem sms  | feedback,io,io_multi, io_set_state,audio, timer_clear, http_request
+authsms_error  | Autoryzacja GSM  | Niepoprawna autoryzacja z wykorzystaniem sms  | feedback,io,io_multi, io_set_state,audio, timer_clear, http_request
+auth_quest_verify_req  | Awizacja  | Potrzeba weryfikacji osoby doprowadzającej w module **Awizacji Gości** (mechanizm w module awizacji, który wymaga potwierdzenia autoryzacji kartą Gościa przez uprawiononą osobę doprowadzającą) | feedback,io,io_multi, io_set_state,audio, timer_clear, http_request
+auth_quest_verify_ok  | Awizacja  | Weryfikacja osoby doprowadzającej w module Awizacji Gości **poprawna** (mechanizm w module awizacji, który wymaga potwierdzenia autoryzacji kartą Gościa przez uprawiononą osobę doprowadzającą) | feedback,io,io_multi, io_set_state,audio, timer_clear, http_request
+auth_quest_verify_error  | Awizacja  | Weryfikacja osoby doprowadzającej w module Awizacji Gości **niepoprawna** (mechanizm w module awizacji, który wymaga potwierdzenia autoryzacji kartą Gościa przez uprawiononą osobę doprowadzającą) | feedback,io,io_multi, io_set_state,audio, timer_clear, http_request
+auth_quest_verify_timeout  | Awizacja  | Weryfikacja osoby doprowadzającej w module Awizacji Gości **nie zakończona w skonfigurowanym czasie** (mechanizm w module awizacji, który wymaga potwierdzenia autoryzacji kartą Gościa przez uprawiononą osobę doprowadzającą) | feedback,io,io_multi, io_set_state,audio, timer_clear, http_request
+auth_verify_req  | Dozór Operatorski  | Wymagane potwierdzenie operatora po autoryzacji Osoby na przejściu ze zdefiniowaną funkcją dozoru operatorskiego  |  feedback,io,io_multi, io_set_state,audio, timer_clear, http_request
+auth_verify_ok  | Dozór Operatorski  |  Zgoda Operatora na otwarcie przejścia z dozorem | feedback,io,io_multi, io_set_state,audio, timer_clear, http_request
+auth_verify_error  | Dozór Operatorski  | Brak zgody Operatora na otwarcie przejścia z dozorem | feedback,io,io_multi, io_set_state,audio, timer_clear, http_request
+auth_verify_timeout  | Dozór Operatorski  |  Brak reakcji Operatora na akcję dozoru w założonym konfiguracją czasie | feedback,io,io_multi, io_set_state,audio, timer_clear, http_request
+inputchange_ok_open  | Stan Przejścia  | Prawidłowe otwarcie przejścia (po uprzedniej prawidłowej autoryzacji Osoby)  | io,io_multi,io_set_state,event,audio,buzzer_start,buzzer_stop,timer_clear,http_request
+inputchange_error_open  | Stan Przejścia  | Nieprawidłowe (siłowe) otwarcie przejścia (bez prawidłowej autoryzacji Osoby)  | io,io_multi,io_set_state,event,audio,buzzer_start,buzzer_stop,timer_clear,http_request,alarm,alarm_pomieszczenie,alarm_strefa
+inputchange_ok_close  | Stan Przejścia  | Zamknięcie przejścia | io,io_multi,io_set_state,event,audio,buzzer_start,buzzer_stop,timer_clear,http_request
+inputchange_timeout   | Stan Przejścia  | Przejście otwarte zbyt długo | io,io_multi,io_set_state,event,audio,buzzer_start,buzzer_stop,timer_clear,http_request
+securecard_ok   | | |
+antypassback_local_seq  | Antypassback  | Uruchomienie mechanizmu lokalnego antypassback'u  |  feedback,io,io_multi, io_set_state,audio, timer_clear, http_request
+antypassback_global_seq  | Antypassback  | Uruchomienie mechanizmu globalnego antypassback'u  |  feedback,io,io_multi, io_set_state,audio, timer_clear, http_request
+antypassback_local_tmin  | Antypassback  |   | feedback,io,io_multi, io_set_state,audio, timer_clear, http_request
+antypassback_global_tmin  | Antypassback  |   |  feedback,io,io_multi, io_set_state,audio, timer_clear, event, alarm, alarm_strefa, alarm_pomieszczenie, http_request
+block_out_min  | Stan Pomieszczenia  | Próba przekroczenia wartości dla **minimalnej ilości** Osób w pomieszczeniu  |  feedback,io,io_multi,io_set_state,event,audio,timer_clear,http_request
+block_in_cmax  | Stan Pomieszczenia  | Próba przekroczenia wartości dla **maksymalnej ilości** Osób w pomieszczeniu  |  feedback,io,io_multi,io_set_state,event,audio,timer_clear,http_request
