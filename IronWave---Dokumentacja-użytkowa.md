@@ -284,11 +284,11 @@ W takim przypadku, uprawionny Operator powinien skasować zdarzenia historyczne,
 ### Przypisanie karty kontroli dostepu Pracownikowi
 
 Opcję przypisania (wydania) karty, w systemie można przeprowadzić w kilku scenariuszach:
-- Przy [dodawaniu](#dodawanie-nowej-karty) nowej Karty
-- Przy [edycji](#edycja-karty) istniejącej Karty
-- Przy tworzeniu kartoteki pracownika
-- Z menu kontekstowego kartoteki Pracownika
-- Z wykorzystaniem mechanizmu selfservice
+- przy [dodawaniu](#dodawanie-nowej-karty) nowej Karty
+- przy [edycji](#edycja-karty) istniejącej Karty
+- przy tworzeniu kartoteki pracownika
+- z menu kontekstowego kartoteki Pracownika
+- z wykorzystaniem mechanizmu selfservice
 
 W trakcie dodawania nowej karty - z pola ```Wybór Pracownika``` mamy możliwość wskazania Pracownika, do którego przywiązana będzie dodawana karta (poprzez opcję wyszukiwania, bądź też wybór z listy):
 
@@ -350,13 +350,17 @@ Po zapisaniu danych i wydaniu dowolnej karty ze statusem Nowa lub Aktywna, Praco
 ------------------------------------------------------------------------
 
 ### Blokada Karty
-Operator systemu ma możliwość permamentnej blokady karty w przypadku np. zagubienia lub kradzieży.
+Operator systemu ma możliwość **permamentnej** blokady karty w przypadku np. zagubienia lub kradzieży.
 
 W celu zablokowania karty, należy w górnym menu wybrać opcję:
 
 ```Kontrola dostępu / Karty dostępu / Lista kart kontroli dostępu```
 
-a następnie w oparciu o kryteria wyszukiwania, wyfiltrować kartę, która ma zostać Zablokowana. W celu zablokowania wyszukanej karty, wybieramy na niej prawy klawisz myszy i opcję: ```Wyłącz (tymczasowa blokada) kartę kontroli dostępu```
+a następnie w oparciu o kryteria wyszukiwania, wyfiltrować kartę, która ma zostać Zablokowana. W celu zablokowania wyszukanej karty, wybieramy na niej prawy klawisz myszy i opcję: ```Zablokuj kartę kontroli dostępu```
+
+System przewiduje też możliwość blokady **wszystkich** kart przypisanych Pracownikowi, aby wykonać takową operację należy wyszukać Pracownika w sekcji ```ERP / Pracownicy / Lista pracowników``` i z menu kontekstowego, aktywowanego prawym klawiszem myszy wybrać opcję: ```Zablokuj karty```.
+
+![](https://ironwave.eu/imgs/001-card-block-allcards.png "Zablokuj wszystkie karty")
 
 > Uwaga!
 Raz zablokowanej karty nie da się przywrócić do ponownego użytku!
