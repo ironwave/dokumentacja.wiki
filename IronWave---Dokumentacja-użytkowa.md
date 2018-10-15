@@ -82,12 +82,21 @@ Tryb nadzoru operatora do przejścia  | Lista rozwijana, pozwalająca na włącz
 ------------------------------------------------------------------------------
 
 
-
-
-
-
 #### Edycja czujnika / wejścia sygnałowego
+Operację edycji czujnika inicjujemy poprzez wybranie z górnego menu sekwencji: ```Kontrola dostępu / Czujniki /Lista Czujników```, następnie wyszukujemy czujnij  w oparciu o filtry wyszukiwania i z menu kontekstowego wybieramy: ```Edytuj czujnik``` (alternatywnie w linii tabeli dla czujnika wybieramy ikonę edycji)
+
+![](https://ironwave.eu/imgs/001-inputs-edit01.png "Edycja czujnika")
+
+> Uwaga! Kod i nazwa czunika zdefiniowany przy tworzeniu czujnija, zostanie automatycznie przeniesiony na etykiety opisowe z module wizualizacji. Jeżeli kod i nazwa czujnika ma być inna, należy je zmienić w polach etykiet edycji kontrolera (górne menu):
+```Kontrola dostępu / Kontrolery / Lista kontrolerów``` a następnie prawy klawisz myszy na wybranym kontrolerze i opcja ````Edytuj kontroler systemu kontroli dostępu```` i zmiana poszczególnych opisów dla wejść kontrolera:
+
+![](https://ironwave.eu/imgs/001-inputs-acsedit01.png "KO IO opisy")
+
+
 ------------------------------------------------------------------------------
+
+
+
 #### Usunięcie czujnika / wejścia sygnałowego
 ------------------------------------------------------------------------------
 
