@@ -28,7 +28,91 @@
 		- [Modul Awizacji](#modul-awizacji)
 		- [Modul Wspomagania Procedury Ewakuacyjnej](#modul-wspomagania-procedury-ewakuacyjnej)
 
+
 <!-- /TOC -->
+
+## Zarządznie czytnikami
+#### Definicja czytnika kontroli dostępu - czytnik standardowy
+------------------------------------------------------------------------------
+#### Definicja czytnika kontroli dostępu - czytnik - rozpoznawanie tablic rejestracyjnych
+------------------------------------------------------------------------------
+#### Definicja czytnika kontroli dostępu - czytnik GSM
+------------------------------------------------------------------------------
+
+
+## Definicja czujników i wejść sygnałowych
+Czujniki i wejścia sygnałowe pozwalają w sposób elastyczny na konfigurację w systemie takich mechanizmów jak np. obsługa:
+- kontaktronów
+- przycisków wejścia / wyjścia
+- przycisków bezpieczeństwa
+- pętli indukcyjnych
+- domofonów
+- czujkników ruchu
+- wszystkich urządzeń i elementów, mogących wygenerować sygnał logiczny na linię wejściową kontrolerów IronWave
+
+Przy definiowaniu czujników Operator ma możliwość dodatkowej konfiguracji skorelowanych z czunikami wyjść przekaźnikowych kontrolera, czy też dopięcia zrzutów obrazu z kamer telewizji przemysłowej.
+
+Standardowo kontroler **IW-ACU-6** (https://ironwave.eu/?page_id=345) pozwala na definicję 12 niezależnych wejść logicznych i elastyczną ich konfigurację.
+
+
+#### Dodanie nowego czujnika / wejścia sygnałowego
+Definicja nowego czujnika w systemie realizowana jest z górnego menu z sekcji: ```Kontrola dostępu / Czujniki / Nowy czujnik```,  
+
+Parametry definiowanego czujnika oraz ich opisy, zostały zamieszczone w tabeli poniżej:
+
+Parametr | Opis | Wymagany?
+-------- | ----- | :-----------:
+Kontroler  |  Kontroler na którym konfigurujemy czujnik (lista rozwijana) | **tak**  
+  Typ|  P.STD - pole wybierane automatycznie przez system  | **tak**  
+Kod czujnika  | Skrócona nawaz czujnika  | **tak**  
+Nazwa czujnika  | Pełna nazwa definiowanego czujnika  |  **tak**
+Dodatkowy opis/ uwagi  |  Dodatkowe dane czujnika |  nie
+Status  |  Aktywny / Nieaktywny | **tak**
+Kanał  | Kanał kontrolera do którego podłączony jest czujnik (numeracja czujników rozpoczyna się od wartości 0, tak więc np. dwunasty kanał będzie oznaczony wartością 11)   | **tak**  
+Kanał elektrozaworu  |  W przypadku definicji kontaktronu, podajemy skorelowany z czunjnikiem kanał przekaźnika sterującego przejściem (związanie to pozwala systemowi na określenie czy otwarcie przejścia miało charakter normalny, czy też siłowy) | nie  
+Tryb rejestracji zdjęć  |  Tryb rejestracji TV nieaktywny / Tryb rejestracji TV Aktywny - po wyborze aktywacji, Operator ma możliwość wskazania kamer telewizji przemysłowej, z których do zdarzeń związanych z czujnikiem będą dodawane zrzuty obrazu | **tak**  
+Tryb nadzoru operatora do przejścia  | Lista rozwijana, pozwalająca na włączenie / wyłączenie trybu dozoru operatorskiego dla definiowanego wejścia sygnałowego  | **tak**
+
+![](https://ironwave.eu/imgs/0001-inputs01.png "Nowy czujnik")
+
+> Uwaga! Kod i nazwa czunika zdefiniowany przy tworzeniu czujnija, zostanie automatycznie przeniesiony na etykiety opisowe z module wizualizacji. Jeżeli kod i nazwa czujnika ma być inna, należy je zmienić w polach etykiet edycji kontrolera (górne menu):
+```Kontrola dostępu / Kontrolery / Lista kontrolerów``` a następnie prawy klawisz myszy na wybranym kontrolerze i opcja ````Edytuj kontroler systemu kontroli dostępu```` i zmiana poszczególnych opisów dla wejść kontrolera:
+
+![](https://ironwave.eu/imgs/001-inputs-acsedit01.png "KO IO opisy")
+------------------------------------------------------------------------------
+
+
+
+
+
+
+#### Edycja czujnika / wejścia sygnałowego
+------------------------------------------------------------------------------
+#### Usunięcie czujnika / wejścia sygnałowego
+------------------------------------------------------------------------------
+
+
+## Definicja przejść
+------------------------------------------------------------------------------
+#### Stworzenie grupy przejść
+------------------------------------------------------------------------------
+#### Stworzenie przejścia
+------------------------------------------------------------------------------
+#### Edycja przejścia
+------------------------------------------------------------------------------
+#### Usunięcie przejścia
+------------------------------------------------------------------------------
+#### Definicja harmonogramu czasowego dostępu do przejścia
+------------------------------------------------------------------------------
+#### Podgląd harmonogramu czasowego dostępu do przejścia
+------------------------------------------------------------------------------
+
+## Definicja pomieszczeń
+#### Stworzenie pomieszczenia
+#### Tryby poruszania się dla pomieszczenia
+#### Edycja pomieszczenia
+#### Usunięcie pomieszczenia
+
 
 
 ## Zarządzanie kartami kontroli dostępu
@@ -471,7 +555,6 @@ po wypełnieniu wszystkich wymaganych pól, należy wybrać przycisk ```Zapisz z
 -------------------------------------------------------------------------------
 
 ## Moduly systemowe
-
 ### Awizacja
 ### Wspomaganie Procedury Ewakuacyjnej
 ### Integracja z MS Active Directory
@@ -485,4 +568,4 @@ po wypełnieniu wszystkich wymaganych pól, należy wybrać przycisk ```Zapisz z
 ### Integracje i API
 ### Straznik, system obchodowy
 ### GSM
-### Analityka i korelacja zdarzen 
+### Analityka i korelacja zdarzen
