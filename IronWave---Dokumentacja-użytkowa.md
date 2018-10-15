@@ -83,7 +83,7 @@ Tryb nadzoru operatora do przejścia  | Lista rozwijana, pozwalająca na włącz
 
 
 #### Edycja czujnika / wejścia sygnałowego
-Operację edycji czujnika inicjujemy poprzez wybranie z górnego menu sekwencji: ```Kontrola dostępu / Czujniki /Lista Czujników```, następnie wyszukujemy czujnij  w oparciu o filtry wyszukiwania i z menu kontekstowego wybieramy: ```Edytuj czujnik``` (alternatywnie w linii tabeli dla czujnika wybieramy ikonę edycji)
+Operację edycji czujnika inicjujemy poprzez wybranie z górnego menu sekwencji: ```Kontrola dostępu / Czujniki /Lista Czujników```, następnie wyszukujemy czujnik  w oparciu o filtry wyszukiwania i z menu kontekstowego wybieramy: ```Edytuj czujnik``` (alternatywnie w linii tabeli dla czujnika wybieramy ikonę edycji)
 
 ![](https://ironwave.eu/imgs/001-inputs-edit01.png "Edycja czujnika")
 
@@ -91,15 +91,20 @@ Operację edycji czujnika inicjujemy poprzez wybranie z górnego menu sekwencji:
 ```Kontrola dostępu / Kontrolery / Lista kontrolerów``` a następnie prawy klawisz myszy na wybranym kontrolerze i opcja ````Edytuj kontroler systemu kontroli dostępu```` i zmiana poszczególnych opisów dla wejść kontrolera:
 
 ![](https://ironwave.eu/imgs/001-inputs-acsedit01.png "KO IO opisy")
-
-
 ------------------------------------------------------------------------------
-
-
 
 #### Usunięcie czujnika / wejścia sygnałowego
-------------------------------------------------------------------------------
 
+Operację usunięcia czujnika inicjujemy poprzez wybranie z górnego menu sekwencji: ```Kontrola dostępu / Czujniki /Lista Czujników```, następnie wyszukujemy czujnik  w oparciu o filtry wyszukiwania i z menu kontekstowego wybieramy: ```Usuń rekord``` (alternatywnie w linii tabeli dla czujnika wybieramy ikonę Usunięcia).
+
+![](https://ironwave.eu/imgs/001-inputs-delete01.png "IO skasuj")
+
+Jeżeli z kasowanym czujnikiem powiązane były dodatkowe konfiguracje, system wyświetli informację o powyższym fakcie, z dodatkowym pytanie czy powiązane informację mają również zostać usunięte z systemu.
+
+![](https://ironwave.eu/imgs/001-inputs-delete02.png "IO skasuj 2")
+
+
+------------------------------------------------------------------------------
 
 ## Definicja przejść
 ------------------------------------------------------------------------------
