@@ -472,5 +472,17 @@ po wypełnieniu wszystkich wymaganych pól, należy wybrać przycisk ```Zapisz z
 
 ## Moduly systemowe
 
-### Modul Awizacji
-### Modul Wspomagania Procedury Ewakuacyjnej
+### Awizacja
+### Wspomaganie Procedury Ewakuacyjnej
+### Integracja z MS Active Directory
+### Door Audio
+### Globalny Antypassback
+### Integracja z kamerami CCTV
+### Rozpoznawanie Tablic Rejestracyjnych
+### Wizualizacja
+### Rejestracja i Ewidencja Czasu Pracy
+### Elektroniczna Ewidencja Kluczy
+### Integracje i API
+### Straznik, system obchodowy
+### GSM
+### Analityka i korelacja zdarzen 
