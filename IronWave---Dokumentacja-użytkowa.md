@@ -1,4 +1,3 @@
-Welcome to the dokumentacja wiki!
 <!-- na maku zrzuty ekranu krop ustawniony na wartosc 1440x750 !-->
 # Dokumentacja IronWave NextGen ACS
 
@@ -30,6 +29,7 @@ Welcome to the dokumentacja wiki!
 		- [Modul Wspomagania Procedury Ewakuacyjnej](#modul-wspomagania-procedury-ewakuacyjnej)
 
 <!-- /TOC -->
+
 
 ## Zarządzanie kartami kontroli dostępu
 Karty kontroli dostępu są nośnikami informacji, pozwalającymi na identyfikację osoby, która próbuje uzyskać dostęp do określonej strefy kontroli dostępu. Każda z kart może znajdować się w jednym ze stanów określonych statusem:
@@ -258,6 +258,27 @@ Po edycji danych zgodnie z [formularzem danych karty](#formularz-dodania-nowej-k
 
 ### Usuwanie karty
 
+W celu usunięcia karty kontroli dostępu, przechodzimy do sekcji listy kart: ```Kontrola dostepu / Karty dostępu / Lista kart kontroli dostępu``` a następnie wysukujemy kartę, która ma zostać usunięta.
+
+Dla wyszukanej karty wybieramy prawy klawisz myszy a następnie opcję ```Usuń rekord``` (alternatywnie możemy wybrać ikonkę usunięcia karty z wiersza tabeli)
+
+![](https://ironwave.eu/imgs/001-card-delete.png "Usuwanie karty menu")
+
+Jeżeli z usuwaną karty kontroli dostępnie, nie były związane żadne historyczne zdarzenia, system poprosi operatora o potwierdzenie operacji usunięcia:
+
+![](https://ironwave.eu/imgs/003-card-del-message01.png "Usuwanie karty ok")
+
+a następnie wyświetli stosowny komunikat:
+
+![](https://ironwave.eu/imgs/003-card-del-message02.png "Usuwanie karty ok")
+
+W przypadku, w którym z usuwaną kartą, związane są zdarzenia historyczne, system nie pozwoli na jej usunięcie a system wyświetli komunikat:
+
+![](https://ironwave.eu/imgs/002-card-delete-err01.png "Usuwanie karty error")
+
+W takim przypadku, uprawionny Operator powinien skasować zdarzenia historyczne, a następnie potwórzyć operację kasowania karty.
+
+
 ------------------------------------------------------------------------
 
 ### Przypisanie karty kontroli dostepu Pracownikowi
@@ -363,6 +384,21 @@ FIRMA-[:ENUM_ROK:]/[:ENUM_MIESIAC:] | ```FIRMA-200/2``` (o ile w roku wydanych b
 -------------------------------------------------------------------------------
 
 ## Karty jednorazowe
+Mechanizm kart jednorazowych, pozwala Pracownikom na autoryzacje na czytnikach z klawiaturą numerczyną w przypadku, w którym nie mają karty kontroli dostępu. Charakterystyczną cechą kart jednorazowych jest to, że działają tak jak normalne karty kontroli dostępu, tj. mają swój unikalny alias oraz generują zdarzenie w systemie, tak jak w przypadku użycia klasycznej karty.
+
+Aby dodać nową kartę jednorazową z górnego menu należy wybrać sekwencję: ```Kontrola dostępu / Jendorazowe karty dostępu / Nowa jednorazowa karta kontroli dostępu``` a następnie wypełnić pola:
+
+Parametr | Opis | Wymagany?
+--- | ---- | :----:
+Wybór pracownika  |  Pracownik, któremu należy przypisąc dodawaną kartę | nie  
+Kod karty  | Kod karty jednorazowej, który należy wpisać na czytniku z klawiaturą numeryczną w celu autoryzacji. Pole te generowane jest automatycznie przez system i składa się z 6 cyfr, tworzących losowy numer  | **tak**  
+Alias  | Pole generowane przez system  |  **tak**
+Początek okresu obowiązywania  |  Ważność karty jednorazowej - początek (data) | nie  
+Koniec okresu obowiązywania  |  Ważność karty jednorazowej - koniec (data) | nie  
+
+po wypełnieniu wszystkich wymaganych pól, należy wybrać przycisk ```Zapisz zmiany```.
+
+![](https://ironwave.eu/imgs/001-one-time-card.png "Karty jednorazowe")
 
 -------------------------------------------------------------------------------
 
