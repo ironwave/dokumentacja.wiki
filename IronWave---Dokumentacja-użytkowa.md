@@ -54,8 +54,8 @@ Podstawowym komponenetem służącym do auroryzacji Osób są czytniki kontroli 
 
 a następnie wypełnić pola formularza, których opis znajduje się w tabeli:
 
-<sup>Sekcja | <sup>Parametr | <sup>Opis |
-:------: | :-------:  | ---- | :------:
+<sup>Sekcja | <sup>Parametr | <sup>Opis
+:------: | :-------:  | ---- 
 <sup>Dane czytnika  | <sup>Kontroler  |  <sup>Pole wyboru, określające kontroler, do którego przyłączony jest czytnik
 <sup>Dane czytnika  |  <sup>Typ | <sup>Typ czytnika kontroli dostępu:<br/> - **Czytnik standardowy**, <br/>- Czytnik OSDP, <br/>- Czytnik wirtualny, <br/>- Czytnik ewakuacji - autoryzujący,  <br/>- Czytnik ewakuacji, <br/>- Czytnik LPR - rozpoznawanie tablic, <br/>- Czytnik personalizacyjny, <br/>- Czytnik GSM,  <br/>- Czytnik IronWave BLE, <br/>- Czytnik wirtualny SMS  
 <sup>Dane czytnika  |  <sup>Kod czytnika | <sup>Skrócona nazwa definiowanego czytnika
