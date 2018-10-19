@@ -1,4 +1,6 @@
 <!-- na maku zrzuty ekranu krop ustawniony na wartosc 1440x750 !-->
+<!-- pandoc file.md -f markdown -o file.pdf !-->
+
 # Dokumentacja IronWave NextGen ACS
 
 <!-- TOC depthFrom:1 depthTo:6 withLinks:1 updateOnSave:1 orderedList:0 -->
@@ -41,6 +43,10 @@
 
 #### Tryb nadzoru operatora do przejścia
 
+#### Tryb rejestracji czasu pracy dla czytnika
+
+#### Losowa kontrola na Osob
+
 #### Definicja czytnika kontroli dostępu - czytnik standardowy
 
 Podstawowym komponenetem służącym do auroryzacji Osób są czytniki kontroli dostępu, aby w systemie zdefiniować nowy czytnik należy z górnego menu wybrać: ```Kontrola Dostępu / Czytniki / Nowy czytnik```
@@ -64,9 +70,12 @@ Dane czytnika  | Czasowe ignorowanie duplikatów numerów kart  |  Włączenie t
 Dane czytnika  | Komisyjny tryb otwierania przejścia  | Włączenie tego trybu wymusza autoryzację dwóch uprawnionych osób do otwarcia przejścia, z którym skorelowany jest czytnik (po komisynym otwarciu przejście może zostać przełączone w tryb normalny) | **tak**  
 Dane czytnika  | Tryb rejestracji zdjęć  |  Włączenie tego trybu, pozwala na integrację z kamerami telewizji przemysłowej i dołączanie zrzutów wideo do zdarzeń, które wystapią dla danego czytnika. Po wyborze tej opcji, system wyświetli zdefiniowane kamery, które mogą zostać sparowane z czytnikiem. ![](https://ironwave.eu/imgs/001-rdr-add01.png "Wybór kamery")  |  **tak**
 Dane czytnika  | Tryb nadzoru operatora do przejścia  |  Aktywacja tego trybu pozwala na dodatkową weryfikację operatora, Osoby autoryzującej się na przejściu. Próba autoryzacji, powoduje otwarcie nowego okna z podglądem na żywo z kamery i wyświetlenie przycisków pozwalających Operatorowi na podjęcie decyzji. Pola konfiguracyjne dozoru:  <li> **Czas potrzebny na weryfikację operatora do przejścia**: czas w sekundach, jaki będzie miał operator na podjęcie decyzji <li> **Użytkownicy uprawnieni do weryfikacji operatorskiej**: Lista operatorów uprawnionych do podjęcia decyzji dla przejścia skorelowanego z czytnikiem <li> **Zbiór pracowników objętych nadzorem operatora**: wskazanie listy Osób objętych dozorem <li>**Aktywacja trybu nadzoru stanem PPOŻ**: aktywacja dozoru w przypadku ustawienia systemu w tryb PPOŻ <li> **Aktywacja trybu nadzoru stanem trybu nocnego**:  aktywacja dozoru w przypadku ustawienia systemu w tryb Nocny <li>**Aktywacja trybu nadzoru stanem alarmu**: aktywacja dozoru w przypadku ustawienia systemu w tryb Alarmu <li>**Aktywacja trybu nadzoru stanem procedury ewakuacyjnej**:  aktywacja dozoru w przypadku ustawienia systemu w przypadku rozpoczęcia procedury ewakuacyjnej <li>**Adres URL podglądu kamery 1 z przejścia dozorowanego**: Pełny adres url do ścieżki ze strumieniem mjpeg kamery powiązanej z przejściem, do którego dołączony będzie definiowany czytnik <li>**Szerokość obrazu podglądu kamery 1 z przejścia dozorowanego**: szerokość obrazu w pixelach <li>**Wysokość obrazu podglądu kamery 1 z przejścia dozorowanego**: wysokość obrazu w pixelach <br><br> ![](https://ironwave.eu/imgs/001-rdr-doz01.png "Definicja dozoru ")|  **tak**
-Dane czytnika  |   |   |  
-Dane czytnika  |   |   |
-Dane czytnika  |   |   |
+Dane czytnika  |  Tryb wł/wył. kart pracownika |  Włączenie tego trybu, pozwala na opcję aktywacji lub deaktywacji karty użytej do autoryzacji Osoby (deaktywacja karty powoduje jej [tymczasową blokadę](#lista-kart-tymczasowo-zablokowanych)) |  **tak**
+Konfiguracja rejestratora czasu pracy (RCP) |   |  Pozwala ustawić funkcję rejestracji czasu pracy dla definiowanego czytnika | nie
+Tryb transformacji odczytanych numerów kart |  Tryb transformacji odczytanych numerów kart | Włączenie trybu transformacji numerów kart, pozwala Operatorowi na docinanie numeru karty przesyłanego poprzez złącze wiegand. Operacja taka pozwala na dopasowanie numeru karty w przypadku korzystania z czytników z różną długością numeru wiegand. Po aktywacji trybu transformacji podajemy nominalną długość formatu numeru  a następnie ilość bitów "ucinanych" z prawej i lewej strony<br><br> ![](https://ironwave.eu/imgs/001-rdr-wiegandtrim01.png "Definicja dozoru ")| nie  
+Moduł losowego przechwytywania poprawnych autoryzacji kartą pracownika  |  Tryb wł/wył. losowego przechwytywania poprawnych autoryzacji kartą pracownika | Tryb włączony dla tej funkcji umożliwia funkcjonalność **losowej kontroli** osób autoryzujących się na czytniku  | nie
+   
+
 
 
 ------------------------------------------------------------------------------
