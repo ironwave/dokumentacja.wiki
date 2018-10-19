@@ -33,11 +33,33 @@
 
 <!-- /TOC -->
 
-## Zarządznie czytnikami
+## Zarzadzanie czytnikami
 
 #### Typy czytników kontroli dostępu w systemie
+W systemie można zdefiniować wiele rodzajów czytników, w zależności od tego w jaki sposób
+mają być autoryzowane osoby.
+
+Dostępne typy czytników
+- **Czytnik standardowy**: czytnik służący do autoryzacji kartą kontroli dostępu, kodem pin lub dynamicznym kodem pin
+- **Czytnik OSDP**: czytnik służący do autoryzacji kartą kontroli dostępu, kodem pin lub dynamicznym kodem pin  z wykorzystaniem protokołu OSDP v.2, zapewniającym szyfrowanie danych na linii sygnałowej do kontrolera
+- **Czytnik wirtualny**: Czytnik wirtualny (logiczny) nie jest podłączany do kanałów wejściowych kontrolera. Odczyt kodu karty na czytniku wirtualnym polega na odczycie kodu z kanału czytnika standardowego (CZ.STD) i przy spełnieniu dodatkowych warunków zamianie danych odczytanych z czytnika standardowego na czytnik wirtualny. Typowe zastosowanie może miec miejsce w przypadku realizacji rejestracji wejścia i wyjścia z pomieszczenia przy użyciu jednego czytnika i dodatkowych przycisków.
+- **Czytnik ewakuacji - autoryzujący**: Dedykowany czytnik pełniący logiczną rolę obsługi wspomagania procedury ewakuacyjnej. Czytnik służy autoryzacji operacji operatora oraz otwieraniu skrzynki ewakuacyjnej
+- **Czytnik ewakuacji**: Dedykowany czytnik pełniący logiczną rolę obsługi wspomagania procedury ewakuacyjnej. Czytnik służy zliczaniu liczby osób w punkcie zbronym.
+- **Czytnik IWACS - LPR - rozpoznawanie tablic**: Czytnik LPR. Czytnik służy do autoryzacji w Systemie z użyciem numerów tablic pojazdów odczytanych i rozpoznanych przez System LPR.
+- **Czytnik personalizacyjny**: Czytnik biurkowy / personalizacyjny. Czytnik nie pełni logicznej roli realizacji procesu kontroli dostępu. Jego zadanie polega wyłącznie na przechwytywaniu numerów kart i ułatwieniu procesu rejestracji nowych kart kontroli dostępu. Czytnik powinien być podłączony do jednego z kanałów wejściowych kontrolera.
+- **Czytnik GSM**: Wirtualny czytnik GSM. Czytnik jest fizycznym modułem kontrolera kontroli dostępu. Jego wirtualny kanał połączeniowy to 255.
+- **Czytnik wirtualny SMS**: Czytnik wirtualny GSM - obsługa kontroli dostępu poprzez kanał GSM (SMS)
+
+--------------------------------------------------------------------------------
 
 #### Tryby pracy czytników kontroli dostępu
+Czytniki kontroli dostępu, mogą autoryzować Osoby w oparciu o jeden z czterech zdefiniowanych trybów pracy:
+- **Karta**: autoryzacja Osoby w oparciu o kartę kontroli dostępu
+- **Karta i pin dynamiczny**: dwuskładnikowa autoryzacja, mogąca posłużyć w przypadku zabezpieczenia przejścia krytycznego. Po autoryzacji kartą Osoba wpisuje dynamiczny kod PIN, który wygenerowany jest na dedykowanym tokenie sprzętowym, bądź dedykowanej aplikacji mobilnej (PIN zmieniany jest automatycznie co 30 sekund). Poprawne złożenie tych dwóch składników autoryzacji uprawnia Osobę do otwarcia przejścia
+- **Karta i pin statyczny**: autoryzacja kartą i przywiązanym do niej statycznym kodem PIN
+- **Karta lub pin dynamiczny**: autoryzacja kartą lub samym dynamicznym kodem PIN
+
+> Uwaga - autoryzacja z pinami możliwa jest tylko na czytnikach z klawiaturą numeryczną.
 
 #### Komisyjny tryb otwierania przejścia
 
@@ -616,7 +638,7 @@ Aby dodać nową kartę jednorazową z górnego menu należy wybrać sekwencję:
 <sup>Kod karty  | <sup>Kod karty jednorazowej, który należy wpisać na czytniku z klawiaturą numeryczną w celu autoryzacji. Pole te generowane jest automatycznie przez system i składa się z 6 cyfr, tworzących losowy numer  
 <sup>Alias  | <sup>Pole generowane przez system  
 <sup>Początek okresu obowiązywania  |  <sup>Ważność karty jednorazowej - początek (data)
-<sup>Koniec okresu obowiązywania  |  <sup>Ważność karty jednorazowej - koniec (data) 
+<sup>Koniec okresu obowiązywania  |  <sup>Ważność karty jednorazowej - koniec (data)
 
 po wypełnieniu wszystkich wymaganych pól, należy wybrać przycisk ```Zapisz zmiany```.
 
