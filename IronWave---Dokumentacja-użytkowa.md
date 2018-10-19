@@ -76,6 +76,8 @@ a następnie wypełnić pola formularza, których opis znajduje się w tabeli:
 <sup>Tryb transformacji odczytanych numerów kart |  <sup>Tryb transformacji odczytanych numerów kart | <sup>Włączenie trybu transformacji numerów kart, pozwala Operatorowi na docinanie numeru karty przesyłanego poprzez złącze wiegand. Operacja taka pozwala na dopasowanie numeru karty w przypadku korzystania z czytników z różną długością numeru wiegand. Po aktywacji trybu transformacji podajemy nominalną długość formatu numeru  a następnie ilość bitów "ucinanych" z prawej i lewej strony
 <sup>Moduł losowego przechwytywania poprawnych autoryzacji kartą pracownika  |  <sup>Tryb wł/wył. losowego przechwytywania poprawnych autoryzacji kartą pracownika | <sup>Tryb włączony dla tej funkcji umożliwia funkcjonalność **losowej kontroli** osób autoryzujących się na czytniku  
 
+>Uwaga! Pola wymagane zaznaczone są znakiem wykrzyknika
+
 Tryb rejestracji zdjęć:
 ![](https://ironwave.eu/imgs/001-rdr-add01.png "Wybór kamery")
 
@@ -114,18 +116,18 @@ Definicja nowego czujnika w systemie realizowana jest z górnego menu z sekcji: 
 
 Parametry definiowanego czujnika oraz ich opisy, zostały zamieszczone w tabeli poniżej:
 
-Parametr | Opis | Wymagany?
--------- | ----- | :-----------:
-Kontroler  |  Kontroler na którym konfigurujemy czujnik (lista rozwijana) | **tak**  
-  Typ|  P.STD - pole wybierane automatycznie przez system  | **tak**  
-Kod czujnika  | Skrócona nawaz czujnika  | **tak**  
-Nazwa czujnika  | Pełna nazwa definiowanego czujnika  |  **tak**
-Dodatkowy opis/ uwagi  |  Dodatkowe dane czujnika |  nie
-Status  |  Aktywny / Nieaktywny | **tak**
-Kanał  | Kanał kontrolera do którego podłączony jest czujnik (numeracja czujników rozpoczyna się od wartości 0, tak więc np. dwunasty kanał będzie oznaczony wartością 11)   | **tak**  
-Kanał elektrozaworu  |  W przypadku definicji kontaktronu, podajemy skorelowany z czunjnikiem kanał przekaźnika sterującego przejściem (związanie to pozwala systemowi na określenie czy otwarcie przejścia miało charakter normalny, czy też siłowy) | nie  
-Tryb rejestracji zdjęć  |  Tryb rejestracji TV nieaktywny / Tryb rejestracji TV Aktywny - po wyborze aktywacji, Operator ma możliwość wskazania kamer telewizji przemysłowej, z których do zdarzeń związanych z czujnikiem będą dodawane zrzuty obrazu | **tak**  
-Tryb nadzoru operatora do przejścia  | Lista rozwijana, pozwalająca na włączenie / wyłączenie trybu dozoru operatorskiego dla definiowanego wejścia sygnałowego  | **tak**
+<sup>Parametr | <sup>Opis
+:--------: | -----
+<sup>Kontroler  |  <sup>Kontroler na którym konfigurujemy czujnik (lista rozwijana)
+<sup>Typ|  <sup>P.STD - pole wybierane automatycznie przez system  
+<sup>Kod czujnika  | <sup>Skrócona nawaz czujnika  
+<sup>Nazwa czujnika  | <sup>Pełna nazwa definiowanego czujnika  
+<sup>Dodatkowy opis/ uwagi  |  <sup>Dodatkowe dane czujnika
+<sup>Status  |  <sup>Aktywny / Nieaktywny  
+<sup>Kanał  | <sup>Kanał kontrolera do którego podłączony jest czujnik (numeracja czujników rozpoczyna się od wartości 0, tak więc np. dwunasty kanał będzie oznaczony wartością 11)  
+<sup>Kanał elektrozaworu  |  <sup>W przypadku definicji kontaktronu, podajemy skorelowany z czunjnikiem kanał przekaźnika sterującego przejściem (związanie to pozwala systemowi na określenie czy otwarcie przejścia miało charakter normalny, czy też siłowy)
+<sup>Tryb rejestracji zdjęć  |  <sup>Tryb rejestracji TV nieaktywny / Tryb rejestracji TV Aktywny - po wyborze aktywacji, Operator ma możliwość wskazania kamer telewizji przemysłowej, z których do zdarzeń związanych z czujnikiem będą dodawane zrzuty obrazu
+<sup>Tryb nadzoru operatora do przejścia  | <sup>Lista rozwijana, pozwalająca na włączenie / wyłączenie trybu dozoru operatorskiego dla definiowanego wejścia sygnałowego  
 
 ![](https://ironwave.eu/imgs/0001-inputs01.png "Nowy czujnik")
 
@@ -195,21 +197,21 @@ Karty kontroli dostępu są nośnikami informacji, pozwalającymi na identyfikac
 Jako, że uprawnienia w systemie są związane ściśle z Osobą, Opeator ma możliwość [wydania](#przypisanie-karty-kontroli-dostepu-pracownikowi) kilku kart jednemu Pracownikowi. Parametry indywidualne każdej wydawanej karty opisane zostały poniżej:
 
 
-Parametr | Opis | Wymagany?
--------- | ----- | :-----------:
-Kod karty  | Fizyczny numer karty CSN lub szyfrowany sektor z numerem karty (wartość odczytana z rejestru zdarzeń, dowolnego czytnika bądź czytnika personalizacyjnego) |  **tak**
-Przechwyć nieznany kod karty z dowolnego czytnika i umieść w polu formularza  |  Opcja pozwalająca na wprowadzenie kodu karty z wykorzystaniem dowolnego czytnika kontroli dostępu w [sposób automatyczny](#dodanie-karty-z-wykorzystaniem-dowolnego-czytnika) |  nie
-Alias  |  Wartość opisująca kartę i jej kod w sposób, umożliwiający jej łatwą identyfikację zarówno przez właściciela jak i operatora. Wartość automatycznie nadawana wedle ustalonego przez [Operatora wzorca](#aliasy-kart). |  **tak**
-Kod PIN (statyczny)  |  Kod pin przywiązany do karty |  nie
-Kod grupy  |  Kod grupy A,B,C - pozwalający na ustawienie systemu w taki sposób aby np. automatycznie otwierać przejście na dłuższy okres czasu dla osób ograniczonych ruchowo |  **tak**
-  Tryb uwzględniania karty w module Awizacji  | Parametr, określający czy kartę będzie można używać w module [Awizacji Gości](#modul-awizacji)  |  **tak**
-Data ważności karty  | Termin (data ważności karty)  |  nie
-Godzina ważności karty  | Termin (godzina ważności karty)  |  nie
-Aktwytny tryb zliczania użyć karty  |  Paraetr konfiguracyjny pozwalający na sumowanie użyć karty |  nie
-Dopuszczalna maksymalna liczba użyć danej karty  |  W przypadku włączenia aktywnego trybu zliczania, system nie pozwoli na autoryzację po przekroczeniu wartości tego parametru |  nie
-Aktwytny tryb automatycznej zmiany statycznego kodu pin karty  | Dla kart ze zdefiniowanym statycznym kodem PIN, operator ma możliwość wyboru parametru automatycznej zmiany PIN w okresie: 24 godzin, co 7 dni oraz 30 dni  |  nie
-Tryb powiadamiania pracownika o nowym kodzie pin  |  Sposoby notyfikacji Pracownika o zmianie kodu PIN: sms, e-mail oraz sms + e-mail |  nie
-Godzina powiadamiania pracownika o nowym kodzie pin  |  Godzina wysłania powiadomienia o zmianie kodu PIN |  nie
+<sup>Parametr | <sup>Opis
+:--------: | -----
+<sup>Kod karty  | <sup>Fizyczny numer karty CSN lub szyfrowany sektor z numerem karty (wartość odczytana z rejestru zdarzeń, dowolnego czytnika bądź czytnika personalizacyjnego)
+<sup>Przechwyć nieznany kod karty z dowolnego czytnika i umieść w polu formularza  |  <sup>Opcja pozwalająca na wprowadzenie kodu karty z wykorzystaniem dowolnego czytnika kontroli dostępu w [sposób automatyczny](#dodanie-karty-z-wykorzystaniem-dowolnego-czytnika)
+<sup>Alias  |  <sup>Wartość opisująca kartę i jej kod w sposób, umożliwiający jej łatwą identyfikację zarówno przez właściciela jak i operatora. Wartość automatycznie nadawana wedle ustalonego przez [Operatora wzorca](#aliasy-kart).
+<sup>Kod PIN (statyczny)  | <sup> Kod pin przywiązany do karty
+<sup>Kod grupy  |  <sup>Kod grupy A,B,C - pozwalający na ustawienie systemu w taki sposób aby np. automatycznie otwierać przejście na dłuższy okres czasu dla osób ograniczonych ruchowo
+  <sup> Tryb uwzględniania karty w module Awizacji  | <sup> Parametr, określający czy kartę będzie można używać w module [Awizacji Gości](#modul-awizacji)
+<sup> Data ważności karty  | <sup>Termin (data ważności karty)
+<sup> Godzina ważności karty  | <sup>Termin (godzina ważności karty)  
+<sup>Aktwytny tryb zliczania użyć karty  |  <sup>Parametr konfiguracyjny pozwalający na sumowanie użyć karty
+<sup> Dopuszczalna maksymalna liczba użyć danej karty  |  <sup>W przypadku włączenia aktywnego trybu zliczania, system nie pozwoli na autoryzację po przekroczeniu wartości tego parametru
+<sup>Aktwytny tryb automatycznej zmiany statycznego kodu pin karty  | <sup>Dla kart ze zdefiniowanym statycznym kodem PIN, operator ma możliwość wyboru parametru automatycznej zmiany PIN w okresie: 24 godzin, co 7 dni oraz 30 dni  
+<sup>Tryb powiadamiania pracownika o nowym kodzie pin  | <sup> Sposoby notyfikacji Pracownika o zmianie kodu PIN: sms, e-mail oraz sms + e-mail
+<sup>Godzina powiadamiania pracownika o nowym kodzie pin  |  <sup>Godzina wysłania powiadomienia o zmianie kodu PIN
 
 
 Operacje na kartach wykonywane przez Operatora systemu:
@@ -354,23 +356,23 @@ następnie należy [wypełnić formularz](#formularz-dodania-nowej-karty) z dany
 
 Opis parametrów dodawanej karty:
 
-Sekcja |Parametr | Opis | Wymagany?
-:--------: | ----- | ----------- | :----:
-Dane karty  | Wybór Pracownika  | Pracownik do, którego przypisana ma być wprowadzana karta. Jeżeli wskażemy Pracownika, nowo dodawana karta zostanie mu automatycznue przypisana. Jeżeli Operator nie wskaże Pracownika, karta ze statusem Nowa trafi do puli kart wolnych | nie  
-Dane karty  | Rodzaj wprowadzanej karty dostępu  | Dla kart kontroli dostępu wybieramy z rozwijanej listy wartość: ````Karta````  |  **tak**
-Dane karty | Kod karty  | Fizyczny numer karty CSN lub szyfrowany sektor z numerem karty (wartość odczytana z rejestru zdarzeń, dowolnego czytnika bądź czytnika personalizacyjnego) |  **tak**
-Dane karty  | Przechwyć nieznany kod karty z dowolnego czytnika i umieść w polu formularza  |  Opcja pozwalająca na wprowadzenie kodu karty z wykorzystaniem dowolnego czytnika kontroli dostępu w [sposób automatyczny](#dodanie-karty-z-wykorzystaniem-dowolnego-czytnika) |  nie
-Dane karty  | Alias  |  Wartość opisująca kartę i jej kod w sposób, umożliwiający jej łatwą identyfikację zarówno przez właściciela jak i operatora. Wartość automatycznie nadawana wedle ustalonego przez [Operatora wzorca](#aliasy-kart). |  **tak**
-Dane karty  | Kod PIN (statyczny)  |  Kod pin przywiązany do karty |  nie
-Dane karty  | Kod grupy  |  Kod grupy A,B,C - pozwalający na ustawienie systemu w taki sposób aby np. automatycznie otwierać przejście na dłuższy okres czasu dla osób ograniczonych ruchowo |  **tak**
-Dane karty  | Tryb uwzględniania karty w module Awizacji  | Parametr, określający czy kartę będzie można używać w module [Awizacji Gości](#modul-awizacji)  |  **tak**
-Data ważności karty | Data ważności karty  | Termin (data ważności karty)  |  nie
-Data ważności karty | Godzina ważności karty  | Termin (godzina ważności karty)  |  nie
-Parametry określające dopuszczalny limiit użyć danej karty | Aktwytny tryb zliczania użyć karty  |  Paraetr konfiguracyjny pozwalający na sumowanie użyć karty |  nie
-Parametry określające dopuszczalny limiit użyć danej karty | Dopuszczalna maksymalna liczba użyć danej karty  |  W przypadku włączenia aktywnego trybu zliczania, system nie pozwoli na autoryzację po przekroczeniu wartości tego parametru |  nie
-Parametry określające mechanizm automatycznej zmiany statycznego kodu pin karty | Aktwytny tryb automatycznej zmiany statycznego kodu pin karty  | Dla kart ze zdefiniowanym statycznym kodem PIN, operator ma możliwość wyboru parametru automatycznej zmiany PIN w okresie: 24 godzin, co 7 dni oraz 30 dni  |  nie
-Parametry określające mechanizm automatycznej zmiany statycznego kodu pin karty | Tryb powiadamiania pracownika o nowym kodzie pin  |  Sposoby notyfikacji Pracownika o zmianie kodu PIN: sms, e-mail oraz sms + e-mail |  nie
-Parametry określające mechanizm automatycznej zmiany statycznego kodu pin karty | Godzina powiadamiania pracownika o nowym kodzie pin  |  Godzina wysłania powiadomienia o zmianie kodu PIN |  nie
+<sup>Sekcja | <sup>Parametr | <sup>Opis
+:--------: | :-----: | -----------
+<sup>Dane karty  | <sup>Wybór Pracownika  | <sup>Pracownik do, którego przypisana ma być wprowadzana karta. Jeżeli wskażemy Pracownika, nowo dodawana karta zostanie mu automatycznue przypisana. Jeżeli Operator nie wskaże Pracownika, karta ze statusem Nowa trafi do puli kart wolnych
+<sup>Dane karty  | <sup>Rodzaj wprowadzanej karty dostępu  | <sup>Dla kart kontroli dostępu wybieramy z rozwijanej listy wartość: ````Karta````  
+<sup>Dane karty | <sup>Kod karty  | <sup>Fizyczny numer karty CSN lub szyfrowany sektor z numerem karty (wartość odczytana z rejestru zdarzeń, dowolnego czytnika bądź czytnika personalizacyjnego)
+<sup>Dane karty  | <sup>Przechwyć nieznany kod karty z dowolnego czytnika i umieść w polu formularza  |  <sup>Opcja pozwalająca na wprowadzenie kodu karty z wykorzystaniem dowolnego czytnika kontroli dostępu w [sposób automatyczny](#dodanie-karty-z-wykorzystaniem-dowolnego-czytnika)
+<sup>Dane karty  | <sup>Alias  |  <sup>Wartość opisująca kartę i jej kod w sposób, umożliwiający jej łatwą identyfikację zarówno przez właściciela jak i operatora. Wartość automatycznie nadawana wedle ustalonego przez [Operatora wzorca](#aliasy-kart).
+<sup>Dane karty  | <sup> Kod PIN (statyczny)  | <sup>  Kod pin przywiązany do karty
+<sup> Dane karty  | <sup>Kod grupy  |  <sup>Kod grupy A,B,C - pozwalający na ustawienie systemu w taki sposób aby np. automatycznie otwierać przejście na dłuższy okres czasu dla osób ograniczonych ruchowo
+<sup> Dane karty  | <sup>Tryb uwzględniania karty w module Awizacji  | <sup>Parametr, określający czy kartę będzie można używać w module [Awizacji Gości](#modul-awizacji)  
+<sup>Data ważności karty | <sup>Data ważności karty  | <sup>Termin (data ważności karty)  
+<sup>Data ważności karty | <sup>Godzina ważności karty  | <sup>Termin (godzina ważności karty)  
+<sup>Parametry określające dopuszczalny limiit użyć danej karty | <sup>Aktwytny tryb zliczania użyć karty  |  <sup>Parametr konfiguracyjny pozwalający na sumowanie użyć karty
+<sup>Parametry określające dopuszczalny limiit użyć danej karty | <sup>Dopuszczalna maksymalna liczba użyć danej karty  |  <sup>W przypadku włączenia aktywnego trybu zliczania, system nie pozwoli na autoryzację po przekroczeniu wartości tego parametru
+<sup>Parametry określające mechanizm automatycznej zmiany statycznego kodu pin karty | <sup>Aktwytny tryb automatycznej zmiany statycznego kodu pin karty  | <sup>Dla kart ze zdefiniowanym statycznym kodem PIN, operator ma możliwość wyboru parametru automatycznej zmiany PIN w okresie: 24 godzin, co 7 dni oraz 30 dni
+<sup>Parametry określające mechanizm automatycznej zmiany statycznego kodu pin karty | <sup>Tryb powiadamiania pracownika o nowym kodzie pin  |  <sup>Sposoby notyfikacji Pracownika o zmianie kodu PIN: sms, e-mail oraz sms + e-mail
+<sup>Parametry określające mechanizm automatycznej zmiany statycznego kodu pin karty | <sup>Godzina powiadamiania pracownika o nowym kodzie pin  |  <sup>Godzina wysłania powiadomienia o zmianie kodu PIN
 
 Po wypełnieniu pól wymaganych, należy wybrać przycisk ```Zapisz zmiany```. Zapisane dane możemy zweryfikować w liście kart o statusie
 - [Nowa](#lista-kart-nowych) - jeżeli nie wskazywaliśmy do kogo będzie należeć karta
@@ -480,15 +482,15 @@ Operator w tym wariancie nie musi wykonywać czynności przypisywania karty, czy
 
 Opis parametrów sekcji selservice przy tworzeniu / edycji kartoteki Pracownika:
 
-Parametr | Opis | Wymagany?
------ | ----------- | :----:
-Tryb aktywacji modułu self-service  |  Czy dla wybranego Pracownika moduł selservice ma zostać aktywowany | **tak**   
-Zakres czasowy (data od) obowiązywania kodu aktywującego  |  Data początku obowiązywania kodu PIN funkcji selservice  | **tak**   
-Zakres czasowy (data do) obowiązywania kodu aktywującego  |  Data końca obowiązywania kodu PIN funkcji selservice |  **tak**
-Tryb wyłączania aktywującego kodu PIN po przypisaniu karty kontroli dostępu  |  Czy funkcja selservice ma mieć charakter jednorazowy czy wielokrotny | **tak**  
-Kod PIN aktywujący nową kartę  |  Pin generowany przez system celem autoryzacji operacji samo-wydania przez Pracownika | **tak**
-Zakres czasowy (godzina od) obowiązywania kodu aktywującego  | Godzina rozpoczęcia  obowiązywania kodu aktywującego | **tak**  
-Zakres czasowy (godzina do) obowiązywania kodu aktywującego  | Godzina zakończenia  obowiązywania kodu aktywującego | **tak**
+<sup>Parametr | <sup>Opis
+:-----: | -----------
+<sup>Tryb aktywacji modułu self-service  |  <sup>Czy dla wybranego Pracownika moduł selservice ma zostać aktywowany
+<sup>Zakres czasowy (data od) obowiązywania kodu aktywującego  |  <sup>Data początku obowiązywania kodu PIN funkcji selservice  
+<sup>Zakres czasowy (data do) obowiązywania kodu aktywującego  |  <sup>Data końca obowiązywania kodu PIN funkcji selservice
+<sup>Tryb wyłączania aktywującego kodu PIN po przypisaniu karty kontroli dostępu  | <sup> Czy funkcja selservice ma mieć charakter jednorazowy czy wielokrotny
+<sup>Kod PIN aktywujący nową kartę  |  <sup>Pin generowany przez system celem autoryzacji operacji samo-wydania przez Pracownika
+<sup>Zakres czasowy (godzina od) obowiązywania kodu aktywującego  | <sup>Godzina rozpoczęcia  obowiązywania kodu aktywującego
+<sup>Zakres czasowy (godzina do) obowiązywania kodu aktywującego  | <sup>Godzina zakończenia  obowiązywania kodu aktywującego
 
 ![](https://ironwave.eu/imgs/001-card-assign-ss01.png "Przypisanie karty - selfservice")
 
@@ -577,26 +579,26 @@ Aliasy kart sa wartością opisująca kartę i jej fizyczny w sposób, umożliwi
 
 aby zmienić format dla aliasów kart pracowników z listy rozwijanej dla pola: ```Tryb automatycznej numeracji aliasów``` kart wybieramy wartość **Tryb automatycznej numeracji aliasów kart kontroli dostępu aktywny** a następnie definiujemy wzorzec numeracji w oparciu o metawartości:
 
-Metawartość | Opis
+<sup>Metawartość | <sup>Opis
 :---------: | -----
-[:ROK:]  | Bieżący Rok  
-[:MIESIAC:]| Bieżący miesiąc   
-[:DZIEN:]| Bieżący dzień
-[:ENUM:]  |  Globalny numer kroczący (wartość bieżącą możemy sprawdzić lub ustawić w sekcji górnego menu: Konfiguracja / ```Konfiguracja enumeratorów / Enumeratory kart kontroli dostępu```) <br><br> ![](https://ironwave.eu/imgs/001-enums-value01.png "Globalna wartość enumeratora aliasów")
-[:ENUM_ROK:]  |  Numer kolejny w roku - kroczący w skali roku
-[:ENUM_MIESIAC:] | Numer kolejny w miesiącu - kroczący w skali miesiąca  |  
-[:ENUM_DZIEN:]|  Numer koleny w dniu - kroczący w skali dnia
+<sup>[:ROK:]  | <sup>Bieżący Rok  
+<sup>[:MIESIAC:]| <sup>Bieżący miesiąc   
+<sup>[:DZIEN:]| <sup>Bieżący dzień
+<sup>[:ENUM:]  |  <sup>Globalny numer kroczący (wartość bieżącą możemy sprawdzić lub ustawić w sekcji górnego menu: Konfiguracja / ```Konfiguracja enumeratorów / Enumeratory kart kontroli dostępu```) <br><br> ![](https://ironwave.eu/imgs/001-enums-value01.png "Globalna wartość enumeratora aliasów")
+<sup>[:ENUM_ROK:]  |  <sup>Numer kolejny w roku - kroczący w skali roku
+<sup>[:ENUM_MIESIAC:] | <sup>Numer kolejny w miesiącu - kroczący w skali miesiąca  |  
+<sup>[:ENUM_DZIEN:]|  <sup>Numer koleny w dniu - kroczący w skali dnia
 
 i tak zakładając, że globalna wartość enumeratora w systemie aktualnie wynosi: **1149** a aktualna data to **10 października 2018** -
 alias w formacie dla kolejnej dodawanej karty będzie miał przykładowe wartości:
 
-Dormat aliasu | Wartośc aliasu dla dodawanej karty kontroli dostępu
+<sup>Format aliasu | <sup>Wartośc aliasu dla dodawanej karty kontroli dostępu
 ----- | ---
-[:ENUM:]  |  ```1150```
-NAZWA_FIMY-[:ENUM:]  |  ````NAZWA_FIRMY-1150````
-[:ROK:]/[:MIESIAC:]/[:DZIEN:]/[:ENUM:]  |  ```2018/10/11/1150```
-FIRMA-[:ENUM_ROK:]/[:ENUM_MIESIAC:] | ```FIRMA-200/2``` (o ile w roku wydanych było już 200 a w październiku 2 karty)
-[:ENUM_ROK:]/[:ENUM:]  | ```2000/1150```  (o ile w roku wydanych było już 200 a globalna wartość enumeratora wynosik 1149)
+<sup>[:ENUM:]  |  <sup>```1150```
+<sup>NAZWA_FIMY-[:ENUM:]  |  <sup>````NAZWA_FIRMY-1150````
+<sup>[:ROK:]/[:MIESIAC:]/[:DZIEN:]/[:ENUM:]  |  <sup>```2018/10/11/1150```
+<sup>FIRMA-[:ENUM_ROK:]/[:ENUM_MIESIAC:] | <sup>```FIRMA-200/2``` (o ile w roku wydanych było już 200 a w październiku 2 karty)
+<sup>[:ENUM_ROK:]/[:ENUM:]  | <sup>```2000/1150```  (o ile w roku wydanych było już 200 a globalna wartość enumeratora wynosik 1149)
 
 > Uwaga! Operator w trakcie dodawania nowej karty, bądź jej edycji może manualnie wprowadzić alias karty niezależnie od formatu i enumeratorów np: GOSC-010222, wartość pojedynczej zmiany aliasu na poziomie karty nie ma wpływu na globalną wartość enumeratora czy numery kroczące w funkcji roku/miesiąca/dnia,  a co za tym idzie kolejna dodawana karta bez zmiany ręcznej aliasu, przyjmie wartość i format skonfigurowany w systemie a opisany powyżej.
 
@@ -608,13 +610,13 @@ Mechanizm kart jednorazowych, pozwala Pracownikom na autoryzacje na czytnikach z
 
 Aby dodać nową kartę jednorazową z górnego menu należy wybrać sekwencję: ```Kontrola dostępu / Jendorazowe karty dostępu / Nowa jednorazowa karta kontroli dostępu``` a następnie wypełnić pola:
 
-Parametr | Opis | Wymagany?
---- | ---- | :----:
-Wybór pracownika  |  Pracownik, któremu należy przypisąc dodawaną kartę | nie  
-Kod karty  | Kod karty jednorazowej, który należy wpisać na czytniku z klawiaturą numeryczną w celu autoryzacji. Pole te generowane jest automatycznie przez system i składa się z 6 cyfr, tworzących losowy numer  | **tak**  
-Alias  | Pole generowane przez system  |  **tak**
-Początek okresu obowiązywania  |  Ważność karty jednorazowej - początek (data) | nie  
-Koniec okresu obowiązywania  |  Ważność karty jednorazowej - koniec (data) | nie  
+<sup>Parametr | <sup>Opis
+:---: | ----
+<sup>Wybór pracownika  |  <sup>Pracownik, któremu należy przypisąc dodawaną kartę
+<sup>Kod karty  | <sup>Kod karty jednorazowej, który należy wpisać na czytniku z klawiaturą numeryczną w celu autoryzacji. Pole te generowane jest automatycznie przez system i składa się z 6 cyfr, tworzących losowy numer  
+<sup>Alias  | <sup>Pole generowane przez system  
+<sup>Początek okresu obowiązywania  |  <sup>Ważność karty jednorazowej - początek (data)
+<sup>Koniec okresu obowiązywania  |  <sup>Ważność karty jednorazowej - koniec (data) 
 
 po wypełnieniu wszystkich wymaganych pól, należy wybrać przycisk ```Zapisz zmiany```.
 
