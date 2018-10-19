@@ -32,7 +32,43 @@
 <!-- /TOC -->
 
 ## Zarządznie czytnikami
+
+#### Typy czytników kontroli dostępu w systemie
+
+#### Tryby pracy czytników kontroli dostępu
+
+#### Komisyjny tryb otwierania przejścia
+
+#### Tryb nadzoru operatora do przejścia
+
 #### Definicja czytnika kontroli dostępu - czytnik standardowy
+
+Podstawowym komponenetem służącym do auroryzacji Osób są czytniki kontroli dostępu, aby w systemie zdefiniować nowy czytnik należy z górnego menu wybrać: ```Kontrola Dostępu / Czytniki / Nowy czytnik```
+
+a następnie wypełnić pola formularza, których opis znajduje się w tabeli:
+
+Sekcja | Parametr | Opis | Wymagany?
+:------: | :-------:  | ---- | :------:
+Dane czytnika  | Kontroler  |  Pole wyboru, określające kontroler, do którego przyłączony jest czytnik | **tak**  
+Dane czytnika  |  Typ | Typ czytnika kontroli dostępu: <li> **Czytnik standardowy** <li> Czytnik OSDP <li> Czytnik wirtualny <li> Czytnik ewakuacji - autoryzujący <li> Czytnik ewakuacji <li> Czytnik LPR - rozpoznawanie tablic <li> Czytnik personalizacyjny <li> Czytnik GSM <li> Czytnik IronWave BLE <li> Czytnik wirtualny SMS  |  **tak**
+Dane czytnika  |  Kod czytnika | Skrócona nazwa definiowanego czytnika  | **tak**  
+Dane czytnika  |  Nazwa czytnika |  Pełna nazwa definiowanego czytnika |  **tak**
+Dane czytnika  |  Dodatkowy opis/ uwagi |  Dodatkowy opis | nie   
+Dane czytnika  | Rodzaj  |  Określenie trybu pracy czytnika: wejście / wyjście | **tak**
+Dane czytnika  | Status  |  Aktywny / Nieaktywny | **tak**  
+Dane czytnika  |  Tryb Pracy |  <li> Karta <li> Karta i pin dynamiczny <li> Karta i pin statyczny <li> Karta lub pin dynamiczny | **tak**  
+Dane czytnika  | Kodowanie  | <li> Wiegand (standardowy tryb wieganda) <li> Wiegand.c (obsługa protokołu abbatrack) | **tak**  
+Dane czytnika  |  Kanał |  Numer kanału wejścia czytnikowego kontrolera, do którego dołączony jest czytnik kontroli dostępu  | **tak**  
+Dane czytnika  | Format odczytu kodu PIN na czytniku z pinpadem  | <li> Tryb A - domyślny <li> Tryb B - rewersyjny  |  **tak**
+Dane czytnika  | Czasowe ignorowanie duplikatów numerów kart  |  Włączenie tej funkcji, pozwala na kolejny odczyt tej samej karty po wskazanym czasie (standardowa wartość to 60 sekund), zastosowanie tej funkcji może mieć miejsce np. w przypadku czytników UHF, które odczytują numery z transponderów EPC 200 razy na sekundę | **tak**
+Dane czytnika  | Komisyjny tryb otwierania przejścia  | Włączenie tego trybu wymusza autoryzację dwóch uprawnionych osób do otwarcia przejścia, z którym skorelowany jest czytnik (po komisynym otwarciu przejście może zostać przełączone w tryb normalny) | **tak**  
+Dane czytnika  | Tryb rejestracji zdjęć  |  Włączenie tego trybu, pozwala na integrację z kamerami telewizji przemysłowej i dołączanie zrzutów wideo do zdarzeń, które wystapią dla danego czytnika. Po wyborze tej opcji, system wyświetli zdefiniowane kamery, które mogą zostać sparowane z czytnikiem. ![](https://ironwave.eu/imgs/001-rdr-add01.png "Wybór kamery")  |  **tak**
+Dane czytnika  | Tryb nadzoru operatora do przejścia  |  Aktywacja tego trybu pozwala na dodatkową weryfikację operatora, Osoby autoryzującej się na przejściu. Próba autoryzacji, powoduje otwarcie nowego okna z podglądem na żywo z kamery i wyświetlenie przycisków pozwalających Operatorowi na podjęcie decyzji. Pola konfiguracyjne dozoru:  <li> **Czas potrzebny na weryfikację operatora do przejścia**: czas w sekundach, jaki będzie miał operator na podjęcie decyzji <li> **Użytkownicy uprawnieni do weryfikacji operatorskiej**: Lista operatorów uprawnionych do podjęcia decyzji dla przejścia skorelowanego z czytnikiem <li> **Zbiór pracowników objętych nadzorem operatora**: wskazanie listy Osób objętych dozorem <li>**Aktywacja trybu nadzoru stanem PPOŻ**: aktywacja dozoru w przypadku ustawienia systemu w tryb PPOŻ <li> **Aktywacja trybu nadzoru stanem trybu nocnego**:  aktywacja dozoru w przypadku ustawienia systemu w tryb Nocny <li>**Aktywacja trybu nadzoru stanem alarmu**: aktywacja dozoru w przypadku ustawienia systemu w tryb Alarmu <li>**Aktywacja trybu nadzoru stanem procedury ewakuacyjnej**:  aktywacja dozoru w przypadku ustawienia systemu w przypadku rozpoczęcia procedury ewakuacyjnej <li>**Adres URL podglądu kamery 1 z przejścia dozorowanego**: Pełny adres url do ścieżki ze strumieniem mjpeg kamery powiązanej z przejściem, do którego dołączony będzie definiowany czytnik <li>**Szerokość obrazu podglądu kamery 1 z przejścia dozorowanego**: szerokość obrazu w pixelach <li>**Wysokość obrazu podglądu kamery 1 z przejścia dozorowanego**: wysokość obrazu w pixelach <br><br> ![](https://ironwave.eu/imgs/001-rdr-doz01.png "Definicja dozoru ")|  **tak**
+Dane czytnika  |   |   |  
+Dane czytnika  |   |   |
+Dane czytnika  |   |   |
+
+
 ------------------------------------------------------------------------------
 #### Definicja czytnika kontroli dostępu - czytnik - rozpoznawanie tablic rejestracyjnych
 ------------------------------------------------------------------------------
@@ -594,38 +630,40 @@ po wypełnieniu wszystkich wymaganych pól, należy wybrać przycisk ```Zapisz z
 
 Kod zdarzenia | Sekcja logiczna | Opis | Możliwe akcje
 :-:| :-: | - | -
-authcard_ok  | Autoryzacja kartą  | Poprawna autoryzacja kartą przez uprawnioną osobę  | <li> feedback <li>io <li>io_multi <li>io_set_state <li>audio <li>audio_kiosk <li>timer_clear <li> http_request
-authcard_eror  | Autoryzacja kartą  | Niepoprawna autoryzacja kartą (brak uprawnień, brak uprawnień w czasie)  | <li>feedback <li>io <li>io_multi <li>io_set_state <li>audio <li>audio_kiosk <li> timer_clear <li>http_request  <li>block_reader_timeout <li>alarm <li>alarm_pomieszczenie <li> alarm_strefa
-authcard_unknown  | Autoryzacja kartą  | Karta nieznana (obca)  | <li>feedback <li>io <li>io_multi <li>io_set_state <li>audio <li>audio_kiosk <li>timer_clear <li>http_request <li>block_reader_timeout <li>alarm <li>alarm_pomieszczenie <li>alarm_strefa
-authcard_random_ok  |  x | x  |x
-authcard_token_ok  | Autoryzacja dynamicznym kodem PIN  | Prawidłowy dynamiczny kod PIN przy autoryzacji w układzie karta i pin dynamiczny, karta lub pin dynamiczny  | <li>feedback <li>io <li>io_multi <li>io_set_state <li>audio <li>timer_clear <li>http_request
-authcard_token_error  | Autoryzacja dynamicznym kodem PIN  | Nieprawidłowy dynamiczny kod PIN przy autoryzacji w układzie karta i pin dynamiczny, karta lub pin dynamiczny  | <li>feedback <li>io <li>io_multi <li>io_set_state <li>audio <li>timer_clear <li>http_request
-authphone_ok  | Autoryzacja GSM  | Prawidłowa autoryzajca numerem telefonu (wdzwanianie się na numer przywiązany do kontrolera)  | <li>io <li>io_multi <li>io_set_state <li>audio <li>timer_clear <li>http_request
-authphone_error  | Autoryzacja GSM  | Nieprawidłowa autoryzajca numerem telefonu (wdzwanianie się na numer przywiązany do kontrolera)  | <li>io <li>io_multi <li>io_set_state <li>audio <li>timer_clear <li>http_request
-authsms_ok  | Autoryzacja GSM  | Poprawna autoryzacja z wykorzystaniem sms  | <li>feedback <li>io <li>io_multi <li>io_set_state <li>audio <li>timer_clear <li>http_request
-authsms_error  | Autoryzacja GSM  | Niepoprawna autoryzacja z wykorzystaniem sms  | <li>feedback <li>io <li>io_multi <li>io_set_state <li>audio <li>timer_clear <li>http_request
-auth_quest_verify_req  | Awizacja  | Potrzeba weryfikacji osoby doprowadzającej w module **Awizacji Gości** (mechanizm w module awizacji, który wymaga potwierdzenia autoryzacji kartą Gościa przez uprawiononą osobę doprowadzającą) | <li>feedback <li>io <li>io_multi <li>io_set_state <li>audio <li> timer_clear <li>http_request
-auth_quest_verify_ok  | Awizacja  | Weryfikacja osoby doprowadzającej w module Awizacji Gości **poprawna** (mechanizm w module awizacji, który wymaga potwierdzenia autoryzacji kartą Gościa przez uprawiononą osobę doprowadzającą) | <li>feedback <li>io <li>io_multi <li>io_set_state <li>audio <li>timer_clear <li>http_request
-auth_quest_verify_error  | Awizacja  | Weryfikacja osoby doprowadzającej w module Awizacji Gości **niepoprawna** (mechanizm w module awizacji, który wymaga potwierdzenia autoryzacji kartą Gościa przez uprawiononą osobę doprowadzającą) | <li>feedback <li>io <li>io_multi <li>io_set_state,audio <li>timer_clear <li>http_request
-auth_quest_verify_timeout  | Awizacja  | Weryfikacja osoby doprowadzającej w module Awizacji Gości **nie zakończona w skonfigurowanym czasie** (mechanizm w module awizacji, który wymaga potwierdzenia autoryzacji kartą Gościa przez uprawiononą osobę doprowadzającą) | <li>feedback <li>io <li>io_multi <li>io_set_state <li>audio <li>timer_clear<li> http_request
-auth_verify_req  | Dozór Operatorski  | Wymagane potwierdzenie operatora po autoryzacji Osoby na przejściu ze zdefiniowaną funkcją dozoru operatorskiego  |  <li>feedback <li>io <li>io_multi <li>io_set_state <li>audio <li>timer_clear <li>http_request
-auth_verify_ok  | Dozór Operatorski  |  Zgoda Operatora na otwarcie przejścia z dozorem | <li>feedback <li>io <li>io_multi <li>io_set_state <li>audio <li>timer_clear<li> http_request
-auth_verify_error  | Dozór Operatorski  | Brak zgody Operatora na otwarcie przejścia z dozorem | <li>feedback <li>io <li>io_multi <li>io_set_state <li>audio <li> timer_clear <li>http_request
-auth_verify_timeout  | Dozór Operatorski  |  Brak reakcji Operatora na akcję dozoru w założonym konfiguracją czasie | <li>feedback <li>io <li>io_multi <li> io_set_state <li>audio <li>timer_clear <li>http_request
-inputchange_ok_open  | Stan Przejścia  | Prawidłowe otwarcie przejścia (po uprzedniej prawidłowej autoryzacji Osoby)  | <li>io <li>io_multi <li>io_set_state <li>event <li>audio <li>buzzer_start <li>buzzer_stop <li>timer_clear <li>http_request
-inputchange_error_open  | Stan Przejścia  | Nieprawidłowe (siłowe) otwarcie przejścia (bez prawidłowej autoryzacji Osoby)  | <li>io <li>io_multi <li>io_set_state <li>event <li>audio <li>buzzer_start <li>buzzer_stop <li>timer_clear <li>http_request <li>alarm <li>alarm_pomieszczenie <li>alarm_strefa
-inputchange_ok_close  | Stan Przejścia  | Zamknięcie przejścia | <li>io <li>io_multi <li>io_set_state <li>event <li>audio <li>buzzer_start <li>buzzer_stop <li>timer_clear <li>http_request
-inputchange_timeout   | Stan Przejścia  | Przejście otwarte zbyt długo | <li>io <li>io_multi <li>io_set_state <li>event <li>audio <li>buzzer_start <li>buzzer_stop <li>timer_clear <li>http_request
-securecard_ok   | Wspomaganie procedury ewakuacyjnej | Poprawna autoryzacja osoby uprawnionej do zarządzania procedurą ewakuacyjną | <li>feedback <li>io <li>io_multi <li>io_set_state <li>audio <li>timer_clear <li>http_request
-antypassback_local_seq  | Antypassback  | Uruchomienie mechanizmu lokalnego antypassback'u  |  <li>feedback <li>io <li>io_multi <li>io_set_state <li>audio <li>timer_clear <li>http_request
-antypassback_global_seq  | Antypassback  | Uruchomienie mechanizmu globalnego antypassback'u  |  <li>feedback <li>io <li>io_multi <li>io_set_state <li>audio  <li> timer_clear <li>http_request
-antypassback_local_tmin  | Antypassback  |   | <li>feedback <li>io <li>io_multi <li> io_set_state <li>audio <li>timer_clear <li> http_request
-antypassback_global_tmin  | Antypassback  |   |  <li>feedback <li>io <li>io_multi <li>io_set_state <li>audio <li>timer_clear <li>event <li>alarm <li>alarm_strefa <li>alarm_pomieszczenie <li>http_request
-block_out_min  | Stan Pomieszczenia  | Próba przekroczenia wartości dla **minimalnej ilości** Osób w pomieszczeniu  |  <li>feedback <li>io <li>io_multi <li>io_set_state <li>event <li>audio <li>timer_clear <li>http_request
-block_in_cmax  | Stan Pomieszczenia  | Próba przekroczenia wartości dla **maksymalnej ilości** Osób w pomieszczeniu  |  <li>feedback <li>io <li>io_multi <li>io_set_state <li>event <li>audio <li>timer_clear <li>http_request
-tamper_reader  | Bezpieczeństwo  | Wykrycie sygnału tampera czytnika   |  <li>event <li>audio <li>block_controler <li>block_reader <li>buzzer_start <li>buzzer_stop <li> timer_clear <li>alarm <li>alarm_pomieszczenie <li>alarm_strefa <li>http_request
-tamper_controler  |  Bezpieczeństwo | Wykrycie sygnału tampera kontrolera  |  <li>event <li>audio <li>block_controler <li>block_reader <li>buzzer_start<li> buzzer_stop <li>timer_clear <li>alarm alarm_pomieszczenie <li>alarm_strefa<li> http_request
-button_click_in  | IO  | Wciśnięcie przycisku  |  <li>feedback_custom <li>io <li>io_multi <li>io_set_state <li>event <li>audio <li>alarm_ppoz <li>tryb_nocny <li>alarm <li>alarm_pomieszczenie <li>alarm_strefa <li>buzzer_start <li>buzzer_stop <li> timer_clear <li>http_request
-button_click_out  | IO  | Zwolnienie przycisku  |  <li>feedback_custom <li>io <li>io_multi <li>io_set_state <li>event <li>audio <li>alarm_ppoz <li>tryb_nocny <li> alarm <li>alarm_pomieszczenie <li>alarm_strefa <li>buzzer_start <li>buzzer_stop <li>timer_clear <li>http_request  
-door_error  | Stan Przejścia  | Wykrycie uszkodzenia drzwi (brak rozwarcia kontaktronu, po określonej parametrem ilości poprawnych autoryzacji kartą)  | <li>event <li>audio <li>buzzer_start <li>buzzer_stop <li>io <li>io_multi <li> timer_clear <li>http_request  
-state_action  | IO  | Sprawdzenie stanów dowolnych wejść lub wyjść i wykonanie akcji na tej podstawie  | <li>feedback_custom  <li>io <li>io_multi <li>io_set_state <li>event <li>audio <li>buzzer_start <li>buzzer_stop <li>alarm_ppoz <li>tryb_nocny <li>alarm <li> alarm_pomieszczenie <li>alarm_strefa <li>timer_clear <li>http_request
+**authcard_ok**  | Autoryzacja kartą  | Poprawna autoryzacja kartą przez uprawnioną osobę  | <li> feedback <li>io <li>io_multi <li>io_set_state <li>audio <li>audio_kiosk <li>timer_clear <li> http_request
+**authcard_eror**  | Autoryzacja kartą  | Niepoprawna autoryzacja kartą (brak uprawnień, brak uprawnień w czasie)  | <li>feedback <li>io <li>io_multi <li>io_set_state <li>audio <li>audio_kiosk <li> timer_clear <li>http_request  <li>block_reader_timeout <li>alarm <li>alarm_pomieszczenie <li> alarm_strefa
+**authcard_unknown**  | Autoryzacja kartą  | Karta nieznana (obca)  | <li>feedback <li>io <li>io_multi <li>io_set_state <li>audio <li>audio_kiosk <li>timer_clear <li>http_request <li>block_reader_timeout <li>alarm <li>alarm_pomieszczenie <li>alarm_strefa
+**authcard_random_ok**  |  x | x  |x
+**authcard_token_ok**  | Autoryzacja dynamicznym kodem PIN  | Prawidłowy dynamiczny kod PIN przy autoryzacji w układzie karta i pin dynamiczny, karta lub pin dynamiczny  | <li>feedback <li>io <li>io_multi <li>io_set_state <li>audio <li>timer_clear <li>http_request
+**authcard_token_error**  | Autoryzacja dynamicznym kodem PIN  | Nieprawidłowy dynamiczny kod PIN przy autoryzacji w układzie karta i pin dynamiczny, karta lub pin dynamiczny  | <li>feedback <li>io <li>io_multi <li>io_set_state <li>audio <li>timer_clear <li>http_request
+**authphone_ok**  | Autoryzacja GSM  | Prawidłowa autoryzajca numerem telefonu (wdzwanianie się na numer przywiązany do kontrolera)  | <li>io <li>io_multi <li>io_set_state <li>audio <li>timer_clear <li>http_request
+**authphone_error**  | Autoryzacja GSM  | Nieprawidłowa autoryzajca numerem telefonu (wdzwanianie się na numer przywiązany do kontrolera)  | <li>io <li>io_multi <li>io_set_state <li>audio <li>timer_clear <li>http_request
+**authsms_ok**  | Autoryzacja GSM  | Poprawna autoryzacja z wykorzystaniem sms  | <li>feedback <li>io <li>io_multi <li>io_set_state <li>audio <li>timer_clear <li>http_request
+**authsms_error**  | Autoryzacja GSM  | Niepoprawna autoryzacja z wykorzystaniem sms  | <li>feedback <li>io <li>io_multi <li>io_set_state <li>audio <li>timer_clear <li>http_request
+**auth_quest_verify_req**  | Awizacja  | Potrzeba weryfikacji osoby doprowadzającej w module **Awizacji Gości** (mechanizm w module awizacji, który wymaga potwierdzenia autoryzacji kartą Gościa przez uprawiononą osobę doprowadzającą) | <li>feedback <li>io <li>io_multi <li>io_set_state <li>audio <li> timer_clear <li>http_request
+**auth_quest_verify_ok**  | Awizacja  | Weryfikacja osoby doprowadzającej w module Awizacji Gości **poprawna** (mechanizm w module awizacji, który wymaga potwierdzenia autoryzacji kartą Gościa przez uprawiononą osobę doprowadzającą) | <li>feedback <li>io <li>io_multi <li>io_set_state <li>audio <li>timer_clear <li>http_request
+**auth_quest_verify_error**  | Awizacja  | Weryfikacja osoby doprowadzającej w module Awizacji Gości **niepoprawna** (mechanizm w module awizacji, który wymaga potwierdzenia autoryzacji kartą Gościa przez uprawiononą osobę doprowadzającą) | <li>feedback <li>io <li>io_multi <li>io_set_state,audio <li>timer_clear <li>http_request
+**auth_quest_verify_timeout**  | Awizacja  | Weryfikacja osoby doprowadzającej w module Awizacji Gości **nie zakończona w skonfigurowanym czasie** (mechanizm w module awizacji, który wymaga potwierdzenia autoryzacji kartą Gościa przez uprawiononą osobę doprowadzającą) | <li>feedback <li>io <li>io_multi <li>io_set_state <li>audio <li>timer_clear<li> http_request
+**auth_verify_req**  | Dozór Operatorski  | Wymagane potwierdzenie operatora po autoryzacji Osoby na przejściu ze zdefiniowaną funkcją dozoru operatorskiego  |  <li>feedback <li>io <li>io_multi <li>io_set_state <li>audio <li>timer_clear <li>http_request
+**auth_verify_ok**  | Dozór Operatorski  |  Zgoda Operatora na otwarcie przejścia z dozorem | <li>feedback <li>io <li>io_multi <li>io_set_state <li>audio <li>timer_clear<li> http_request
+**auth_verify_error**  | Dozór Operatorski  | Brak zgody Operatora na otwarcie przejścia z dozorem | <li>feedback <li>io <li>io_multi <li>io_set_state <li>audio <li> timer_clear <li>http_request
+**auth_verify_timeout**  | Dozór Operatorski  |  Brak reakcji Operatora na akcję dozoru w założonym konfiguracją czasie | <li>feedback <li>io <li>io_multi <li> io_set_state <li>audio <li>timer_clear <li>http_request
+**inputchange_ok_open**  | Stan Przejścia  | Prawidłowe otwarcie przejścia (po uprzedniej prawidłowej autoryzacji Osoby)  | <li>io <li>io_multi <li>io_set_state <li>event <li>audio <li>buzzer_start <li>buzzer_stop <li>timer_clear <li>http_request
+**inputchange_error_open**  | Stan Przejścia  | Nieprawidłowe (siłowe) otwarcie przejścia (bez prawidłowej autoryzacji Osoby)  | <li>io <li>io_multi <li>io_set_state <li>event <li>audio <li>buzzer_start <li>buzzer_stop <li>timer_clear <li>http_request <li>alarm <li>alarm_pomieszczenie <li>alarm_strefa
+**inputchange_ok_close**  | Stan Przejścia  | Zamknięcie przejścia | <li>io <li>io_multi <li>io_set_state <li>event <li>audio <li>buzzer_start <li>buzzer_stop <li>timer_clear <li>http_request
+**inputchange_timeout**   | Stan Przejścia  | Przejście otwarte zbyt długo | <li>io <li>io_multi <li>io_set_state <li>event <li>audio <li>buzzer_start <li>buzzer_stop <li>timer_clear <li>http_request
+**securecard_ok**   | Wspomaganie procedury ewakuacyjnej | Poprawna autoryzacja osoby uprawnionej do zarządzania procedurą ewakuacyjną | <li>feedback <li>io <li>io_multi <li>io_set_state <li>audio <li>timer_clear <li>http_request
+**antypassback_local_seq**  | Antypassback  | Uruchomienie mechanizmu lokalnego antypassback'u  |  <li>feedback <li>io <li>io_multi <li>io_set_state <li>audio <li>timer_clear <li>http_request
+**antypassback_global_seq**  | Antypassback  | Uruchomienie mechanizmu globalnego antypassback'u  |  <li>feedback <li>io <li>io_multi <li>io_set_state <li>audio  <li> timer_clear <li>http_request
+**antypassback_local_tmin**  | Antypassback  |   | <li>feedback <li>io <li>io_multi <li> io_set_state <li>audio <li>timer_clear <li> http_request
+**antypassback_global_tmin**  | Antypassback  |   |  <li>feedback <li>io <li>io_multi <li>io_set_state <li>audio <li>timer_clear <li>event <li>alarm <li>alarm_strefa <li>alarm_pomieszczenie <li>http_request
+**block_out_min**  | Stan Pomieszczenia  | Próba przekroczenia wartości dla **minimalnej ilości** Osób w pomieszczeniu  |  <li>feedback <li>io <li>io_multi <li>io_set_state <li>event <li>audio <li>timer_clear <li>http_request
+**block_in_cmax**  | Stan Pomieszczenia  | Próba przekroczenia wartości dla **maksymalnej ilości** Osób w pomieszczeniu  |  <li>feedback <li>io <li>io_multi <li>io_set_state <li>event <li>audio <li>timer_clear <li>http_request
+**tamper_reader**  | Bezpieczeństwo  | Wykrycie sygnału tampera czytnika   |  <li>event <li>audio <li>block_controler <li>block_reader <li>buzzer_start <li>buzzer_stop <li> timer_clear <li>alarm <li>alarm_pomieszczenie <li>alarm_strefa <li>http_request
+**tamper_controler**  |  Bezpieczeństwo | Wykrycie sygnału tampera kontrolera  |  <li>event <li>audio <li>block_controler <li>block_reader <li>buzzer_start<li> buzzer_stop <li>timer_clear <li>alarm alarm_pomieszczenie <li>alarm_strefa<li> http_request
+**button_click_in**  | IO  | Wciśnięcie przycisku  |  <li>feedback_custom <li>io <li>io_multi <li>io_set_state <li>event <li>audio <li>alarm_ppoz <li>tryb_nocny <li>alarm <li>alarm_pomieszczenie <li>alarm_strefa <li>buzzer_start <li>buzzer_stop <li> timer_clear <li>http_request
+**button_click_out**  | IO  | Zwolnienie przycisku  |  <li>feedback_custom <li>io <li>io_multi <li>io_set_state <li>event <li>audio <li>alarm_ppoz <li>tryb_nocny <li> alarm <li>alarm_pomieszczenie <li>alarm_strefa <li>buzzer_start <li>buzzer_stop <li>timer_clear <li>http_request  
+**door_error**  | Stan Przejścia  | Wykrycie uszkodzenia drzwi (brak rozwarcia kontaktronu, po określonej parametrem ilości poprawnych autoryzacji kartą)  | <li>event <li>audio <li>buzzer_start <li>buzzer_stop <li>io <li>io_multi <li> timer_clear <li>http_request  
+**state_action**  | IO  | Sprawdzenie stanów dowolnych wejść lub wyjść i wykonanie akcji na tej podstawie  | <li>feedback_custom  <li>io <li>io_multi <li>io_set_state <li>event <li>audio <li>buzzer_start <li>buzzer_stop <li>alarm_ppoz <li>tryb_nocny <li>alarm <li> alarm_pomieszczenie <li>alarm_strefa <li>timer_clear <li>http_request
+
+------------------------------------------------------------------------------
