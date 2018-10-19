@@ -74,7 +74,7 @@ Dane czytnika  |  Tryb wł/wył. kart pracownika |  Włączenie tego trybu, pozw
 Konfiguracja rejestratora czasu pracy (RCP) |   |  Pozwala ustawić funkcję rejestracji czasu pracy dla definiowanego czytnika | nie
 Tryb transformacji odczytanych numerów kart |  Tryb transformacji odczytanych numerów kart | Włączenie trybu transformacji numerów kart, pozwala Operatorowi na docinanie numeru karty przesyłanego poprzez złącze wiegand. Operacja taka pozwala na dopasowanie numeru karty w przypadku korzystania z czytników z różną długością numeru wiegand. Po aktywacji trybu transformacji podajemy nominalną długość formatu numeru  a następnie ilość bitów "ucinanych" z prawej i lewej strony<br><br> ![](https://ironwave.eu/imgs/001-rdr-wiegandtrim01.png "Definicja dozoru ")| nie  
 Moduł losowego przechwytywania poprawnych autoryzacji kartą pracownika  |  Tryb wł/wył. losowego przechwytywania poprawnych autoryzacji kartą pracownika | Tryb włączony dla tej funkcji umożliwia funkcjonalność **losowej kontroli** osób autoryzujących się na czytniku  | nie
-   
+
 
 
 
@@ -637,10 +637,10 @@ po wypełnieniu wszystkich wymaganych pól, należy wybrać przycisk ```Zapisz z
 # Reguły kontrolera (wersja pełna)
 ## Typy zdarzeń wraz z opisem i możliwymi akcjami (konfiguracja kontrolera wersja pełna)
 
-Kod zdarzenia | Sekcja logiczna | Opis | Możliwe akcje
+<font size=2>Kod zdarzenia | <font size=2>Sekcja logiczna | <font size=2>Opis | <font size=2>Możliwe akcje
 :-:| :-: | - | -
-**authcard_ok**  | Autoryzacja kartą  | Poprawna autoryzacja kartą przez uprawnioną osobę  | <li> feedback <li>io <li>io_multi <li>io_set_state <li>audio <li>audio_kiosk <li>timer_clear <li> http_request
-**authcard_eror**  | Autoryzacja kartą  | Niepoprawna autoryzacja kartą (brak uprawnień, brak uprawnień w czasie)  | <li>feedback <li>io <li>io_multi <li>io_set_state <li>audio <li>audio_kiosk <li> timer_clear <li>http_request  <li>block_reader_timeout <li>alarm <li>alarm_pomieszczenie <li> alarm_strefa
+<font size=1>**authcard_ok**  | <font size=1>Autoryzacja kartą  | <font size=1>Poprawna autoryzacja kartą przez uprawnioną osobę  | <font size=1><li> feedback <li>io <li>io_multi <li>io_set_state <li>audio <li>audio_kiosk <li>timer_clear <li> http_request
+<font size=1>**authcard_eror**  | <font size=1>Autoryzacja kartą  | <font size=1>Niepoprawna autoryzacja kartą (brak uprawnień, brak uprawnień w czasie)  | <font size=1><li>feedback <li>io <li>io_multi <li>io_set_state <li>audio <li>audio_kiosk <li> timer_clear <li>http_request  <li>block_reader_timeout <li>alarm <li>alarm_pomieszczenie <li> alarm_strefa
 **authcard_unknown**  | Autoryzacja kartą  | Karta nieznana (obca)  | <li>feedback <li>io <li>io_multi <li>io_set_state <li>audio <li>audio_kiosk <li>timer_clear <li>http_request <li>block_reader_timeout <li>alarm <li>alarm_pomieszczenie <li>alarm_strefa
 **authcard_random_ok**  |  x | x  |x
 **authcard_token_ok**  | Autoryzacja dynamicznym kodem PIN  | Prawidłowy dynamiczny kod PIN przy autoryzacji w układzie karta i pin dynamiczny, karta lub pin dynamiczny  | <li>feedback <li>io <li>io_multi <li>io_set_state <li>audio <li>timer_clear <li>http_request
@@ -676,3 +676,4 @@ Kod zdarzenia | Sekcja logiczna | Opis | Możliwe akcje
 **state_action**  | IO  | Sprawdzenie stanów dowolnych wejść lub wyjść i wykonanie akcji na tej podstawie  | <li>feedback_custom  <li>io <li>io_multi <li>io_set_state <li>event <li>audio <li>buzzer_start <li>buzzer_stop <li>alarm_ppoz <li>tryb_nocny <li>alarm <li> alarm_pomieszczenie <li>alarm_strefa <li>timer_clear <li>http_request
 
 ------------------------------------------------------------------------------
+
